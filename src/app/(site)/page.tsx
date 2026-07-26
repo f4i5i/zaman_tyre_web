@@ -5,6 +5,7 @@ import { CTABand } from '@/components/home/CTABand'
 import { Hero } from '@/components/home/Hero'
 import { ReviewsSection } from '@/components/home/ReviewsSection'
 import { TyreAnatomy } from '@/components/home/TyreAnatomy'
+import { TyreCharts } from '@/components/home/TyreCharts'
 import { TyreFinder } from '@/components/home/TyreFinder'
 import { VehicleFinder, type VehicleItem } from '@/components/home/VehicleFinder'
 import { SectionReveal } from '@/components/motion/SectionReveal'
@@ -160,6 +161,9 @@ export default async function Home() {
           <div className="mt-12">
             <TyreAnatomy />
           </div>
+          <SectionReveal>
+            <TyreCharts />
+          </SectionReveal>
         </div>
       </section>
 
