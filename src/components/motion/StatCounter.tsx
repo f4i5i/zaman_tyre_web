@@ -17,11 +17,7 @@ export function StatCounter({ to, suffix = '', label }: Props) {
   const [value, setValue] = useState(0)
 
   useEffect(() => {
-    if (!inView) return
-    if (reducedMotion) {
-      setValue(to)
-      return
-    }
+    if (!inView || reducedMotion) return
     const controls = animate(0, to, {
       duration: 1.2,
       ease: 'easeOut',
@@ -30,10 +26,13 @@ export function StatCounter({ to, suffix = '', label }: Props) {
     return () => controls.stop()
   }, [inView, reducedMotion, to])
 
+  // Reduced-motion users see the final number immediately, no animation state.
+  const display = reducedMotion ? to : value
+
   return (
     <div ref={ref} className="text-center">
       <div className="font-display text-accent text-5xl font-bold tabular-nums md:text-6xl">
-        {value}
+        {display}
         {suffix}
       </div>
       <div className="text-muted mt-2 text-sm tracking-wide uppercase">{label}</div>

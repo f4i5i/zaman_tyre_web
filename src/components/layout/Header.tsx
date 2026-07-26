@@ -29,14 +29,20 @@ export function Header({ phone, telHref, waHref }: Props) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
+  // Close the mobile menu on navigation — state adjustment during render
+  // (React's recommended alternative to a setState-in-effect).
+  const [prevPathname, setPrevPathname] = useState(pathname)
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname)
+    setOpen(false)
+  }
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  useEffect(() => setOpen(false), [pathname])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''

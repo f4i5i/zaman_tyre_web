@@ -32,7 +32,7 @@ export function QuoteForm({ services }: { services: string[] }) {
     setStatus('submitting')
     setServerError('')
 
-    const { fullName, phone, service, message } = parsed.data
+    const { fullName, service, message } = parsed.data
     const continueMsg = `Hi Zaman Tyre Trader, I just sent a quote request from the website.\nName: ${fullName}\nService: ${service}\n${message}`
     setWaContinue(waLink(continueMsg))
 
