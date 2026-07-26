@@ -23,10 +23,24 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Zaman Tyre Trader — Tyre Shop in Wah Cantt & B-17 Islamabad",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Zaman Tyre Trader — Tyre Shop in Wah Cantt & B-17 Islamabad",
+    template: "%s",
+  },
   description:
     "90+ tyre brands in stock. Fitting, 3D wheel alignment & balancing while you wait. Two branches: Wah Cantt & B-17 Islamabad. Open daily 9am–9pm.",
+  openGraph: {
+    type: "website",
+    siteName: "Zaman Tyre Trader",
+    locale: "en_PK",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default async function RootLayout({

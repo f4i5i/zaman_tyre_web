@@ -7,8 +7,11 @@ import { ReviewsSection } from '@/components/home/ReviewsSection'
 import { TyreFinder } from '@/components/home/TyreFinder'
 import { SectionReveal } from '@/components/motion/SectionReveal'
 import { StatCounter } from '@/components/motion/StatCounter'
+import { LocalBusinessJsonLd } from '@/components/seo/LocalBusinessJsonLd'
 import { getBranches, getBrands, getReviews, getServices, getSettings } from '@/lib/content'
 import { waLink } from '@/lib/whatsapp'
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
 export const revalidate = 3600
 
@@ -53,6 +56,15 @@ export default async function Home() {
 
   return (
     <main>
+      {branches.map((branch) => (
+        <LocalBusinessJsonLd
+          key={branch.id}
+          branch={branch}
+          settings={settings}
+          siteUrl={siteUrl}
+          pageUrl={siteUrl}
+        />
+      ))}
       <Hero
         phone={settings.phone}
         telHref={telHref}

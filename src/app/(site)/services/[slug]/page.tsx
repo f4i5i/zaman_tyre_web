@@ -6,6 +6,7 @@ import { WhatsAppIcon, ClockIcon } from '@/components/icons'
 import { SectionReveal } from '@/components/motion/SectionReveal'
 import { RichText } from '@/components/RichText'
 import { ServiceIcon } from '@/components/ServiceIcon'
+import { FAQJsonLd } from '@/components/seo/FAQJsonLd'
 import { FAQAccordion } from '@/components/services/FAQAccordion'
 import { ButtonLink } from '@/components/ui/Button'
 import { getService, getServices, getSettings } from '@/lib/content'
@@ -53,6 +54,7 @@ export default async function ServiceDetailPage({
 
   return (
     <main className="pt-24 md:pt-32">
+      <FAQJsonLd items={service.faq ?? []} />
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionReveal>
           <div className="text-accent">

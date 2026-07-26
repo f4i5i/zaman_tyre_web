@@ -6,6 +6,7 @@ import { CTABand } from '@/components/home/CTABand'
 import { ClockIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from '@/components/icons'
 import { SectionReveal } from '@/components/motion/SectionReveal'
 import { RichText } from '@/components/RichText'
+import { LocalBusinessJsonLd } from '@/components/seo/LocalBusinessJsonLd'
 import { ButtonLink } from '@/components/ui/Button'
 import { getBranch, getReviews, getServices, getSettings } from '@/lib/content'
 import { waLink } from '@/lib/whatsapp'
@@ -27,8 +28,16 @@ export async function LocationPage({ branchSlug }: { branchSlug: string }) {
     .map((p) => p.photo)
     .filter((p): p is Media => typeof p === 'object' && p !== null && !!p.url)
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+
   return (
     <main className="pt-24 md:pt-32">
+      <LocalBusinessJsonLd
+        branch={branch}
+        settings={settings}
+        siteUrl={siteUrl}
+        pageUrl={`${siteUrl}/tyre-shop-${branch.slug}`}
+      />
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionReveal>
           <p className="text-accent text-sm font-bold tracking-[0.2em] uppercase">
