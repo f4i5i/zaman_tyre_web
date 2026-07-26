@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion'
 
+import { HeroCarousel, type HeroSlide } from '@/components/home/HeroCarousel'
 import { MapPinIcon, PhoneIcon, WhatsAppIcon } from '@/components/icons'
 import { ButtonLink } from '@/components/ui/Button'
 
@@ -11,6 +12,7 @@ type Props = {
   waHref: string
   directionsHref: string
   stats: { brands: number; years: number; branches: number }
+  slides?: HeroSlide[]
 }
 
 const container = {
@@ -23,17 +25,19 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' as const } },
 }
 
-export function Hero({ phone, telHref, waHref, directionsHref, stats }: Props) {
+export function Hero({ phone, telHref, waHref, directionsHref, stats, slides = [] }: Props) {
   const reducedMotion = useReducedMotion()
 
   return (
     <section className="tread-bg relative flex min-h-[92svh] items-center overflow-hidden">
+      <HeroCarousel slides={slides} />
+
       {/* Yellow glow accents */}
       <div className="bg-accent/10 pointer-events-none absolute -top-32 -right-32 size-[28rem] rounded-full blur-[120px]" />
       <div className="bg-accent/5 pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full blur-[100px]" />
 
       <motion.div
-        className="mx-auto w-full max-w-6xl px-4 pt-28 pb-16 md:px-6"
+        className="relative mx-auto w-full max-w-6xl px-4 pt-28 pb-16 md:px-6"
         variants={container}
         initial={reducedMotion ? false : 'hidden'}
         animate="show"

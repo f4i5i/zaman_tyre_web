@@ -607,6 +607,15 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Setting {
   id: number;
   /**
+   * Homepage carousel images (1920px wide works best). Replace the placeholders with real shop photos.
+   */
+  heroSlides?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Display format, e.g. 0300 5888776
    */
   phone: string;
@@ -643,6 +652,12 @@ export interface Setting {
  * via the `definition` "settings_select".
  */
 export interface SettingsSelect<T extends boolean = true> {
+  heroSlides?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
   phone?: T;
   whatsappNumber?: T;
   whatsappPrefill?: T;

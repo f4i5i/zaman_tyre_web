@@ -9,6 +9,16 @@ export const Settings: GlobalConfig = {
     afterChange: [revalidateSite],
   },
   fields: [
+    {
+      name: 'heroSlides',
+      type: 'array',
+      maxRows: 6,
+      admin: {
+        description:
+          'Homepage carousel images (1920px wide works best). Replace the placeholders with real shop photos.',
+      },
+      fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
+    },
     { name: 'phone', type: 'text', required: true, admin: { description: 'Display format, e.g. 0300 5888776' } },
     {
       name: 'whatsappNumber',

@@ -217,6 +217,43 @@ const seedProducts = async (payload: Awaited<ReturnType<typeof getPayload>>) => 
   }
 }
 
+// Placeholder hero images (Unsplash, free license) — the shop admin replaces
+// these with real branch photos via Settings → Hero Slides.
+const heroImages = [
+  { file: 'hero-tyres.jpg', alt: 'Stacks of new tyres with fresh tread at the tyre shop' },
+  { file: 'hero-car.jpg', alt: 'Black performance car driving on the highway at dusk' },
+  { file: 'hero-engine.jpg', alt: 'Close-up of a well-maintained car engine bay' },
+]
+
+const seedHeroSlides = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
+  const settings = await payload.findGlobal({ slug: 'settings' })
+  if (settings.heroSlides && settings.heroSlides.length > 0) {
+    payload.logger.info('Hero slides seed skipped — already exist')
+    return
+  }
+  const { existsSync } = await import('fs')
+  const path = await import('path')
+  const dir = path.resolve(process.cwd(), 'seed-assets')
+  const slides: { image: number }[] = []
+  for (const img of heroImages) {
+    const filePath = path.join(dir, img.file)
+    if (!existsSync(filePath)) {
+      payload.logger.warn(`Hero seed: missing ${filePath}, skipping`)
+      continue
+    }
+    const media = await payload.create({
+      collection: 'media',
+      data: { alt: img.alt },
+      filePath,
+    })
+    slides.push({ image: media.id })
+  }
+  if (slides.length > 0) {
+    await payload.updateGlobal({ slug: 'settings', data: { heroSlides: slides } })
+    payload.logger.info(`Seeded ${slides.length} hero slides`)
+  }
+}
+
 export const seed = async () => {
   const payload = await getPayload({ config })
 
@@ -224,6 +261,7 @@ export const seed = async () => {
   if (existing.totalDocs > 0) {
     payload.logger.info('Core seed skipped — services already exist')
     await seedProducts(payload)
+    await seedHeroSlides(payload)
     return
   }
 
@@ -260,6 +298,7 @@ export const seed = async () => {
   }
 
   await seedProducts(payload)
+  await seedHeroSlides(payload)
 
   payload.logger.info('Seed complete')
 }

@@ -10,6 +10,7 @@ import { StatCounter } from '@/components/motion/StatCounter'
 import { LocalBusinessJsonLd } from '@/components/seo/LocalBusinessJsonLd'
 import { getBranches, getBrands, getReviews, getServices, getSettings } from '@/lib/content'
 import { waLink } from '@/lib/whatsapp'
+import type { Media } from '@/payload-types'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
@@ -53,6 +54,10 @@ export default async function Home() {
     years: settings.stats?.years ?? 20,
     branches: settings.stats?.branches ?? 2,
   }
+  const slides = (settings.heroSlides ?? [])
+    .map((s) => s.image)
+    .filter((img): img is Media => typeof img === 'object' && img !== null && !!img.url)
+    .map((img) => ({ url: img.url!, alt: img.alt }))
 
   return (
     <main>
@@ -71,6 +76,7 @@ export default async function Home() {
         waHref={waHref}
         directionsHref={directionsHref}
         stats={stats}
+        slides={slides}
       />
 
       {/* Tyre Finder */}
