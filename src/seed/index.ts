@@ -185,12 +185,45 @@ const brands = [
   { name: 'Triangle', featured: false },
 ]
 
+// Common sizes drivers in Pakistan actually search for; prices stay "ask on
+// WhatsApp" by design. Brand is linked by name after brands are seeded.
+const products = [
+  { name: 'BluEarth ES32', brandName: 'Yokohama', category: 'passenger' as const, size: { width: 195, profile: 65, rim: 15 }, featured: true },
+  { name: 'SP Touring R1', brandName: 'Dunlop', category: 'passenger' as const, size: { width: 185, profile: 70, rim: 14 }, featured: true },
+  { name: 'Energy XM2+', brandName: 'Michelin', category: 'passenger' as const, size: { width: 175, profile: 65, rim: 14 }, featured: true },
+  { name: 'Turanza T005A', brandName: 'Bridgestone', category: 'passenger' as const, size: { width: 205, profile: 55, rim: 16 }, featured: false },
+  { name: 'Dynapro HT', brandName: 'Hankook', category: 'suv' as const, size: { width: 265, profile: 65, rim: 17 }, featured: true },
+  { name: 'Grandtrek AT25', brandName: 'Dunlop', category: 'suv' as const, size: { width: 265, profile: 60, rim: 18 }, featured: false },
+  { name: 'Ventus Prime 4', brandName: 'Hankook', category: 'performance' as const, size: { width: 225, profile: 45, rim: 17 }, featured: false },
+  { name: 'Crugen HP71', brandName: 'Kumho', category: 'suv' as const, size: { width: 235, profile: 60, rim: 18 }, featured: false },
+  { name: 'TR259 Light Truck', brandName: 'Triangle', category: 'commercial' as const, size: { width: 195, profile: 75, rim: 16 }, featured: false },
+  { name: 'Alloy Rim 5-Spoke 17"', brandName: null, category: 'rims' as const, size: { rim: 17 }, featured: true },
+]
+
+const seedProducts = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
+  const existing = await payload.count({ collection: 'products' })
+  if (existing.totalDocs > 0) {
+    payload.logger.info('Products seed skipped — already exist')
+    return
+  }
+  payload.logger.info('Seeding products…')
+  const { docs: brandDocs } = await payload.find({ collection: 'brands', limit: 100 })
+  const brandId = (name: string | null) => brandDocs.find((b) => b.name === name)?.id ?? null
+  for (const { brandName, ...product } of products) {
+    await payload.create({
+      collection: 'products',
+      data: { ...product, brand: brandId(brandName) },
+    })
+  }
+}
+
 export const seed = async () => {
   const payload = await getPayload({ config })
 
   const existing = await payload.count({ collection: 'services' })
   if (existing.totalDocs > 0) {
-    payload.logger.info('Seed skipped — services already exist')
+    payload.logger.info('Core seed skipped — services already exist')
+    await seedProducts(payload)
     return
   }
 
@@ -225,6 +258,8 @@ export const seed = async () => {
   for (const brand of brands) {
     await payload.create({ collection: 'brands', data: brand })
   }
+
+  await seedProducts(payload)
 
   payload.logger.info('Seed complete')
 }
