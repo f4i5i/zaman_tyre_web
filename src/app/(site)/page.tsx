@@ -4,11 +4,20 @@ import { BrandStrip } from '@/components/home/BrandStrip'
 import { CTABand } from '@/components/home/CTABand'
 import { Hero } from '@/components/home/Hero'
 import { ReviewsSection } from '@/components/home/ReviewsSection'
+import { TyreAnatomy } from '@/components/home/TyreAnatomy'
 import { TyreFinder } from '@/components/home/TyreFinder'
+import { VehicleFinder, type VehicleItem } from '@/components/home/VehicleFinder'
 import { SectionReveal } from '@/components/motion/SectionReveal'
 import { StatCounter } from '@/components/motion/StatCounter'
 import { LocalBusinessJsonLd } from '@/components/seo/LocalBusinessJsonLd'
-import { getBranches, getBrands, getReviews, getServices, getSettings } from '@/lib/content'
+import {
+  getBranches,
+  getBrands,
+  getReviews,
+  getServices,
+  getSettings,
+  getVehicles,
+} from '@/lib/content'
 import { waLink } from '@/lib/whatsapp'
 import type { Media } from '@/payload-types'
 
@@ -36,13 +45,26 @@ const valueProps = [
 ]
 
 export default async function Home() {
-  const [settings, services, branches, brands, reviews] = await Promise.all([
+  const [settings, services, branches, brands, reviews, vehicleDocs] = await Promise.all([
     getSettings(),
     getServices(),
     getBranches(),
     getBrands(),
     getReviews(),
+    getVehicles(),
   ])
+
+  const vehicles: VehicleItem[] = vehicleDocs.map((v) => ({
+    id: v.id,
+    make: v.make,
+    model: v.model,
+    type: v.type,
+    sizes: (v.sizes ?? []).map((s) => ({ size: s.size, note: s.note })),
+    tyreType: v.tyreType,
+    terrain: v.terrain,
+    brands: v.brands,
+    note: v.note,
+  }))
 
   const telHref = `tel:+${settings.whatsappNumber}`
   const waHref = waLink(settings.whatsappPrefill)
@@ -103,6 +125,40 @@ export default async function Home() {
                 <ServiceCard service={service} />
               </SectionReveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tyres by vehicle */}
+      <section className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 md:px-6" id="by-vehicle">
+        <SectionReveal>
+          <h2 className="font-display text-center text-3xl font-bold uppercase md:text-4xl">
+            Tyres for <span className="text-accent">Your Vehicle</span>
+          </h2>
+          <p className="text-muted mx-auto mt-3 max-w-lg text-center">
+            From Mehran to Land Cruiser — search your car and see the factory size, the right
+            tyre type for your roads, and the brands we recommend.
+          </p>
+        </SectionReveal>
+        <div className="mt-10">
+          <VehicleFinder vehicles={vehicles} />
+        </div>
+      </section>
+
+      {/* Know your tyre */}
+      <section className="bg-base-2/40 py-20" id="know-your-tyre">
+        <div className="mx-auto max-w-6xl px-4 md:px-6">
+          <SectionReveal>
+            <h2 className="font-display text-center text-3xl font-bold uppercase md:text-4xl">
+              Read Your Tyre <span className="text-accent">Like a Pro</span>
+            </h2>
+            <p className="text-muted mx-auto mt-3 max-w-lg text-center">
+              Every marking on your tyre&apos;s sidewall means something — size, speed, load,
+              even the week it was made. Tap each one to decode it.
+            </p>
+          </SectionReveal>
+          <div className="mt-12">
+            <TyreAnatomy />
           </div>
         </div>
       </section>

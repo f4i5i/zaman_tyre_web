@@ -5,6 +5,7 @@ import {
   productMessage,
   serviceMessage,
   tyreSizeMessage,
+  vehicleMessage,
   waLink,
 } from './whatsapp'
 
@@ -39,5 +40,11 @@ describe('service and product messages', () => {
 
   it('product message omits size when not given', () => {
     expect(productMessage('Alloy Rim 17"')).not.toContain('(')
+  })
+
+  it('vehicle message names the car and size', () => {
+    const msg = vehicleMessage('Toyota', 'Corolla', '195/65R15')
+    expect(msg).toContain('Toyota Corolla')
+    expect(msg).toContain('195/65R15')
   })
 })

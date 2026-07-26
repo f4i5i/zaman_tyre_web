@@ -14,3 +14,6 @@ export const serviceMessage = (title: string): string =>
 
 export const productMessage = (name: string, size?: string): string =>
   `Hi Zaman Tyre Trader, is the ${name}${size ? ` (${size})` : ''} in stock? What's the price?`
+
+export const vehicleMessage = (make: string, model: string, size: string): string =>
+  `Hi Zaman Tyre Trader, I drive a ${make} ${model} (tyre size ${size}). Which tyres do you recommend and what are the prices?`

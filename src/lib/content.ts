@@ -3,7 +3,7 @@ import { cache } from 'react'
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
-import type { Branch, Brand, Product, Review, Service, Setting } from '@/payload-types'
+import type { Branch, Brand, Product, Review, Service, Setting, Vehicle } from '@/payload-types'
 
 const db = () => getPayload({ config })
 
@@ -61,6 +61,16 @@ export const getReviews = cache(async (branchSlug?: string): Promise<Review[]> =
     where: branchSlug ? { 'branch.slug': { equals: branchSlug } } : {},
     limit: 12,
     depth: 1,
+  })
+  return docs
+})
+
+export const getVehicles = cache(async (): Promise<Vehicle[]> => {
+  const payload = await db()
+  const { docs } = await payload.find({
+    collection: 'vehicles',
+    sort: 'make',
+    limit: 200,
   })
   return docs
 })

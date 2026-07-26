@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { ClockIcon, MapPinIcon, PhoneIcon } from '@/components/icons'
@@ -20,9 +21,18 @@ export async function Footer() {
     <footer className="border-line bg-base-2 border-t">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
         <div>
-          <p className="font-display text-lg font-bold uppercase">
-            Zaman <span className="text-accent">Tyre</span> Trader
-          </p>
+          <div className="flex items-center gap-3">
+            <Image
+              src="/logo-96.png"
+              alt="Zaman Tyre Traders logo"
+              width={48}
+              height={48}
+              className="size-12 rounded-xl"
+            />
+            <p className="font-display text-lg font-bold uppercase">
+              Zaman <span className="text-accent">Tyre</span> Trader
+            </p>
+          </div>
           <p className="text-muted mt-3 text-sm leading-relaxed">
             90+ tyre brands, fitting, balancing and 3D alignment — serving Wah Cantt and Islamabad
             for over 20 years.

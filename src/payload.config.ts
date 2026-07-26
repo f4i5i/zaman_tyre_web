@@ -14,6 +14,7 @@ import { Products } from './collections/Products'
 import { Reviews } from './collections/Reviews'
 import { Services } from './collections/Services'
 import { Users } from './collections/Users'
+import { Vehicles } from './collections/Vehicles'
 import { Settings } from './globals/Settings'
 
 const filename = fileURLToPath(import.meta.url)
@@ -24,7 +25,7 @@ export default buildConfig({
     user: Users.slug,
     meta: { titleSuffix: '— Zaman Tyre Admin' },
   },
-  collections: [Services, Products, Brands, Branches, Reviews, Media, Users],
+  collections: [Services, Products, Brands, Branches, Reviews, Vehicles, Media, Users],
   globals: [Settings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

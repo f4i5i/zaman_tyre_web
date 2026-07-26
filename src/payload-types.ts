@@ -72,6 +72,7 @@ export interface Config {
     brands: Brand;
     branches: Branch;
     reviews: Review;
+    vehicles: Vehicle;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -86,6 +87,7 @@ export interface Config {
     brands: BrandsSelect<false> | BrandsSelect<true>;
     branches: BranchesSelect<false> | BranchesSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
+    vehicles: VehiclesSelect<false> | VehiclesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -303,6 +305,44 @@ export interface Review {
   createdAt: string;
 }
 /**
+ * Vehicle fitment guide — which tyres suit which car
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vehicles".
+ */
+export interface Vehicle {
+  id: number;
+  make: string;
+  model: string;
+  type: 'hatchback' | 'sedan' | 'crossover' | 'suv' | 'pickup' | 'jeep' | 'van' | 'minitruck';
+  /**
+   * Factory tyre sizes, e.g. 195/65R15. First = most common.
+   */
+  sizes: {
+    size: string;
+    /**
+     * e.g. "Altis Grande" or "2019+ models"
+     */
+    note?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * Recommended tyre category, e.g. "Eco / Touring" or "All-Terrain (A/T)"
+   */
+  tyreType: string;
+  /**
+   * Where this setup works best, e.g. "City & motorway"
+   */
+  terrain: string;
+  /**
+   * Recommended brands in stock, e.g. "Yokohama, Dunlop, General"
+   */
+  brands: string;
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -370,6 +410,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'reviews';
         value: number | Review;
+      } | null)
+    | ({
+        relationTo: 'vehicles';
+        value: number | Vehicle;
       } | null)
     | ({
         relationTo: 'media';
@@ -517,6 +561,28 @@ export interface ReviewsSelect<T extends boolean = true> {
   quote?: T;
   branch?: T;
   source?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vehicles_select".
+ */
+export interface VehiclesSelect<T extends boolean = true> {
+  make?: T;
+  model?: T;
+  type?: T;
+  sizes?:
+    | T
+    | {
+        size?: T;
+        note?: T;
+        id?: T;
+      };
+  tyreType?: T;
+  terrain?: T;
+  brands?: T;
+  note?: T;
   updatedAt?: T;
   createdAt?: T;
 }

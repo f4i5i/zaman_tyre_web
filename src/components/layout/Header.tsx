@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 
 import { AnimatePresence, motion } from 'framer-motion'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -58,8 +59,18 @@ export function Header({ phone, telHref, waHref }: Props) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-20 md:px-6">
-        <Link href="/" className="font-display text-lg font-bold tracking-wide uppercase">
-          Zaman <span className="text-accent">Tyre</span>
+        <Link href="/" className="flex items-center gap-2.5">
+          <Image
+            src="/logo-96.png"
+            alt="Zaman Tyre Traders logo"
+            width={40}
+            height={40}
+            priority
+            className="size-10 rounded-xl"
+          />
+          <span className="font-display text-lg font-bold tracking-wide uppercase">
+            Zaman <span className="text-accent">Tyre</span>
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">

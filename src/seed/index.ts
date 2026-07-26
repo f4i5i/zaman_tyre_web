@@ -2,6 +2,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 
 import { richText } from './richText'
+import { vehicles } from './vehicles'
 
 const services = [
   {
@@ -225,6 +226,18 @@ const heroImages = [
   { file: 'hero-engine.jpg', alt: 'Close-up of a well-maintained car engine bay' },
 ]
 
+const seedVehicles = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
+  const existing = await payload.count({ collection: 'vehicles' })
+  if (existing.totalDocs > 0) {
+    payload.logger.info('Vehicles seed skipped — already exist')
+    return
+  }
+  payload.logger.info('Seeding vehicles…')
+  for (const vehicle of vehicles) {
+    await payload.create({ collection: 'vehicles', data: vehicle })
+  }
+}
+
 const seedHeroSlides = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
   const settings = await payload.findGlobal({ slug: 'settings' })
   if (settings.heroSlides && settings.heroSlides.length > 0) {
@@ -262,6 +275,7 @@ export const seed = async () => {
     payload.logger.info('Core seed skipped — services already exist')
     await seedProducts(payload)
     await seedHeroSlides(payload)
+    await seedVehicles(payload)
     return
   }
 
@@ -299,6 +313,7 @@ export const seed = async () => {
 
   await seedProducts(payload)
   await seedHeroSlides(payload)
+  await seedVehicles(payload)
 
   payload.logger.info('Seed complete')
 }
