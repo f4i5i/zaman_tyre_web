@@ -23,6 +23,19 @@ body {
   font-family: var(--font-body);
 }
 
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-base);

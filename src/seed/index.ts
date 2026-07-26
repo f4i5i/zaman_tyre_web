@@ -1,0 +1,233 @@
+import config from '@payload-config'
+import { getPayload } from 'payload'
+
+import { richText } from './richText'
+
+const services = [
+  {
+    title: 'Tyre Change',
+    slug: 'tyre-change',
+    icon: 'tyre' as const,
+    duration: '30–60 min',
+    priceRange: 'PKR 2,000 – 109,000 each',
+    bullets: [
+      { text: 'New & quality used tyres' },
+      { text: 'Expert installation while you wait' },
+      { text: 'Brand warranty on new tyres' },
+    ],
+    description: richText([
+      'From daily-driver hatchbacks to 4x4s and commercial vehicles, we stock 90+ tyre brands including Yokohama, Dunlop, Michelin and a full range of imported and Chinese options. Our fitters remove your old tyres, mount and seat the new ones, and torque every wheel to spec — all while you wait.',
+      'Not sure which tyre suits your car and budget? Tell us your size or your car model on WhatsApp and we will send you real options with prices in minutes.',
+    ]),
+    faq: [
+      {
+        question: 'How do I know my tyre size?',
+        answer: 'It is printed on your current tyre sidewall, e.g. 195/65R15. Send us a photo on WhatsApp and we will read it for you.',
+      },
+      {
+        question: 'Do you buy old tyres?',
+        answer: 'Yes, we adjust the value of your usable old tyres against your new purchase.',
+      },
+      {
+        question: 'Is fitting included in the tyre price?',
+        answer: 'Yes — fitting and nitrogen air are free with every tyre purchase.',
+      },
+    ],
+    order: 1,
+  },
+  {
+    title: 'Wheel Balancing',
+    slug: 'wheel-balancing',
+    icon: 'balance' as const,
+    duration: '20–30 min',
+    priceRange: 'PKR 1,500 – 3,000',
+    bullets: [
+      { text: 'Computerized static + dynamic balancing' },
+      { text: 'Removes steering vibration' },
+      { text: 'Extends tyre life' },
+    ],
+    description: richText([
+      'Vibration in the steering wheel at speed usually means your wheels are out of balance. Our computerized balancer measures static and dynamic imbalance and corrects it with precision weights, giving you a smooth, quiet ride and even tyre wear.',
+    ]),
+    faq: [
+      {
+        question: 'When should I balance my wheels?',
+        answer: 'With every new tyre fitting, after a puncture repair, or whenever you feel vibration above 80 km/h.',
+      },
+    ],
+    order: 2,
+  },
+  {
+    title: '3D Wheel Alignment',
+    slug: '3d-wheel-alignment',
+    icon: 'alignment' as const,
+    duration: '45–75 min',
+    priceRange: 'PKR 1,000 – 3,000',
+    bullets: [
+      { text: '3D / laser alignment technology' },
+      { text: 'All vehicle types' },
+      { text: 'Service warranty' },
+    ],
+    description: richText([
+      'If your car pulls to one side or your tyres wear unevenly, your alignment is out. Our 3D alignment system measures camber, caster and toe with laser accuracy and sets them back to manufacturer spec for any vehicle — sedan, SUV or commercial.',
+    ]),
+    faq: [
+      {
+        question: 'How often should I get alignment?',
+        answer: 'Every 10,000 km, after hitting a deep pothole, or with every new set of tyres.',
+      },
+    ],
+    order: 3,
+  },
+  {
+    title: 'Nitrogen Air',
+    slug: 'nitrogen-air',
+    icon: 'nitrogen' as const,
+    duration: '15–25 min',
+    priceRange: 'Free with tyre purchase',
+    bullets: [
+      { text: 'More stable tyre pressure' },
+      { text: 'Better fuel mileage' },
+      { text: 'Longer tyre life' },
+    ],
+    description: richText([
+      'Nitrogen holds pressure longer than regular air and is less affected by temperature, which means better fuel economy, more even wear and longer tyre life. Free with every tyre purchase at both branches.',
+    ]),
+    faq: [
+      {
+        question: 'Can I top up nitrogen with normal air?',
+        answer: 'Yes, it is completely safe — just come back and we will restore the nitrogen fill.',
+      },
+    ],
+    order: 4,
+  },
+  {
+    title: 'Oil Change',
+    slug: 'oil-change',
+    icon: 'oil' as const,
+    duration: '30–45 min',
+    priceRange: 'PKR 800 – 1,800 / ltr',
+    bullets: [
+      { text: 'Quality engine oils' },
+      { text: 'Filter replacement' },
+      { text: 'Free engine inspection' },
+    ],
+    description: richText([
+      'Quick lube service with quality mineral, semi-synthetic and fully synthetic oils. Every oil change includes a filter replacement option and a free visual engine inspection so small problems are caught before they become expensive ones.',
+    ]),
+    faq: [
+      {
+        question: 'Which oil is right for my car?',
+        answer: 'Tell us your car model and mileage on WhatsApp and we will recommend the right grade and brand for your budget.',
+      },
+    ],
+    order: 5,
+  },
+  {
+    title: 'Rims & Wheels',
+    slug: 'rims-wheels',
+    icon: 'rim' as const,
+    duration: '60–120 min',
+    priceRange: 'PKR 12,000 – 180,000',
+    bullets: [
+      { text: 'Premium alloy & steel rims' },
+      { text: 'Wide selection of styles' },
+      { text: 'Installation + balancing included' },
+    ],
+    description: richText([
+      'Upgrade the look of your car with our range of alloy and steel rims — from clean OEM-style wheels to aggressive aftermarket designs, in sizes 12" to 22". Every rim purchase includes professional installation and computerized balancing.',
+    ]),
+    faq: [
+      {
+        question: 'Will bigger rims affect my ride?',
+        answer: 'Larger rims with lower-profile tyres feel sportier but firmer. We will advise the best size combination for your car before you buy.',
+      },
+    ],
+    order: 6,
+  },
+]
+
+const branches = [
+  {
+    name: 'Wah Cantt',
+    slug: 'wah-cantt',
+    address: 'GT Road, Cantt, Wah',
+    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Zaman+Tyre+Trader+GT+Road+Wah+Cantt',
+    localCopy: richText([
+      'Zaman Tyre Trader started right here on GT Road, Wah Cantt, more than twenty years ago — a single shop built on one simple idea: sell the right tyre at an honest price and fit it properly. Today it is one of the most trusted names for tyres in Wah Cantt, Taxila and the surrounding areas, and the GT Road branch remains our flagship.',
+      'Drivers come to us from Wah Cantt, Taxila, Hassan Abdal, Kamra and Islamabad because we keep real stock: over 90 brands, from premium Yokohama, Dunlop and Michelin to dependable imported and Chinese options that suit every budget. Whether you drive a Mehran, a Corolla, a Civic or a Land Cruiser, the size you need is usually on the shelf — and if it is not, we can arrange it fast.',
+      'The Wah Cantt branch offers complete wheel care under one roof: new and used tyre fitting, computerized wheel balancing, 3D laser alignment, nitrogen air, oil changes and a wide range of alloy rims. Most jobs are done while you wait — a tyre change takes under an hour, and you can watch our fitters work.',
+      'We are on GT Road in Wah Cantt, easy to reach from the main road with space to park. Open every day from 9am to 9pm, including Sundays. Send us your tyre size on WhatsApp before you leave home and we will confirm stock and price so your visit takes minutes, not hours.',
+    ]),
+  },
+  {
+    name: 'B-17 Islamabad',
+    slug: 'b-17-islamabad',
+    address: 'Block B1 Arcade, B-17 Multi Gardens, Islamabad',
+    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Zaman+Tyre+Trader+B-17+Multi+Gardens+Islamabad',
+    localCopy: richText([
+      'Our B-17 Multi Gardens branch brings the same twenty-plus years of tyre expertise that made our Wah Cantt shop a household name to the growing communities of north-west Islamabad. Located in Block B1 Arcade, we are the closest full-service tyre shop for residents of B-17, D-17, E-16, F-17 and the surrounding sectors along the Margalla Avenue and GT Road corridor.',
+      'Like our flagship branch, B-17 keeps serious stock: 90+ tyre brands covering every popular size for sedans, SUVs, 4x4s and commercial vehicles. Premium names like Michelin, Yokohama and Dunlop sit alongside quality imported and Chinese brands, so you can choose by budget without compromising on safety.',
+      'The branch is equipped with computerized wheel balancing and 3D alignment machines, nitrogen air filling and a quick-lube oil change bay. Buying rims? Browse our alloy wheel range and drive out with them fitted and balanced the same day. Most services are completed in under an hour while you wait in comfort.',
+      'Find us at Block B1 Arcade, B-17 Multi Gardens — minutes from the B-17 main gate. We are open every day, 9am to 9pm. Message us your tyre size or car model on WhatsApp and we will have your tyres ready when you arrive.',
+    ]),
+  },
+]
+
+const brands = [
+  { name: 'Yokohama', featured: true },
+  { name: 'Dunlop', featured: true },
+  { name: 'Michelin', featured: true },
+  { name: 'Bridgestone', featured: false },
+  { name: 'Hankook', featured: false },
+  { name: 'Kumho', featured: false },
+  { name: 'General', featured: false },
+  { name: 'Triangle', featured: false },
+]
+
+export const seed = async () => {
+  const payload = await getPayload({ config })
+
+  const existing = await payload.count({ collection: 'services' })
+  if (existing.totalDocs > 0) {
+    payload.logger.info('Seed skipped — services already exist')
+    return
+  }
+
+  payload.logger.info('Seeding settings…')
+  await payload.updateGlobal({
+    slug: 'settings',
+    data: {
+      phone: '0300 5888776',
+      whatsappNumber: '923005888776',
+      whatsappPrefill:
+        'Hi Zaman Tyre Trader, I need tyres for my ___ (car/size). Which branch has them in stock?',
+      email: 'info@zamantyre.com',
+      hours: 'Daily 9:00 AM – 9:00 PM',
+      socials: { facebook: '', instagram: '', tiktok: '' },
+      stats: { brands: 90, years: 20, branches: 2 },
+      googleRating: null,
+      googleReviewsUrl: '',
+    },
+  })
+
+  payload.logger.info('Seeding services…')
+  for (const service of services) {
+    await payload.create({ collection: 'services', data: service })
+  }
+
+  payload.logger.info('Seeding branches…')
+  for (const branch of branches) {
+    await payload.create({ collection: 'branches', data: branch })
+  }
+
+  payload.logger.info('Seeding brands…')
+  for (const brand of brands) {
+    await payload.create({ collection: 'brands', data: brand })
+  }
+
+  payload.logger.info('Seed complete')
+}
+
+await seed()
+process.exit(0)

@@ -1,0 +1,77 @@
+import { cache } from 'react'
+
+import config from '@payload-config'
+import { getPayload } from 'payload'
+
+import type { Branch, Brand, Product, Review, Service, Setting } from '@/payload-types'
+
+const db = () => getPayload({ config })
+
+export const getSettings = cache(async (): Promise<Setting> => {
+  const payload = await db()
+  return payload.findGlobal({ slug: 'settings' })
+})
+
+export const getServices = cache(async (): Promise<Service[]> => {
+  const payload = await db()
+  const { docs } = await payload.find({
+    collection: 'services',
+    sort: 'order',
+    limit: 20,
+  })
+  return docs
+})
+
+export const getService = cache(async (slug: string): Promise<Service | null> => {
+  const payload = await db()
+  const { docs } = await payload.find({
+    collection: 'services',
+    where: { slug: { equals: slug } },
+    limit: 1,
+  })
+  return docs[0] ?? null
+})
+
+export const getBranches = cache(async (): Promise<Branch[]> => {
+  const payload = await db()
+  const { docs } = await payload.find({ collection: 'branches', sort: 'createdAt', limit: 10 })
+  return docs
+})
+
+export const getBranch = cache(async (slug: string): Promise<Branch | null> => {
+  const payload = await db()
+  const { docs } = await payload.find({
+    collection: 'branches',
+    where: { slug: { equals: slug } },
+    limit: 1,
+  })
+  return docs[0] ?? null
+})
+
+export const getBrands = cache(async (): Promise<Brand[]> => {
+  const payload = await db()
+  const { docs } = await payload.find({ collection: 'brands', sort: 'name', limit: 100 })
+  return docs
+})
+
+export const getReviews = cache(async (branchSlug?: string): Promise<Review[]> => {
+  const payload = await db()
+  const { docs } = await payload.find({
+    collection: 'reviews',
+    where: branchSlug ? { 'branch.slug': { equals: branchSlug } } : {},
+    limit: 12,
+    depth: 1,
+  })
+  return docs
+})
+
+export const getProducts = cache(async (): Promise<Product[]> => {
+  const payload = await db()
+  const { docs } = await payload.find({
+    collection: 'products',
+    sort: '-featured',
+    limit: 100,
+    depth: 1,
+  })
+  return docs
+})
