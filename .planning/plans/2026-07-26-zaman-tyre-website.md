@@ -1,0 +1,325 @@
+# Zaman Tyre Trader Website Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Dark, animated, mobile-first marketing site for Zaman Tyre Trader with all content editable through an embedded Payload CMS 3 admin panel, converting visitors to WhatsApp/calls.
+
+**Architecture:** Single Next.js 15 App Router project. Payload CMS 3 mounts at `/admin` with content in Postgres (Neon in prod, Docker locally) and images in Vercel Blob. Public pages are RSC + ISR, fetching via Payload's Local API. One API route (`/api/quote`) emails via Resend.
+
+**Tech Stack:** Next.js 15, TypeScript, Tailwind CSS v4, shadcn/ui, Payload CMS 3 (`@payloadcms/db-postgres`, `@payloadcms/storage-vercel-blob`, `@payloadcms/richtext-lexical`), Framer Motion, GSAP ScrollTrigger, Lenis, Resend, zod, vitest.
+
+## Global Constraints
+
+- Colors: base charcoal `#0E0E10`, accent electric yellow `#FFD200` (dark text on yellow), WhatsApp green `#25D366` ONLY on WhatsApp actions. No ad-hoc hex in components — Tailwind tokens only.
+- Fonts: Space Grotesk (headings), Inter (body), via `next/font`.
+- Canonical NAP (use verbatim everywhere): Zaman Tyre Trader · 0300 5888776 · `tel:+923005888776` · `https://wa.me/923005888776` · info@zamantyre.com · Wah Cantt: GT Road, Cantt, Wah · Islamabad: Block B1 Arcade, B-17 Multi Gardens, Islamabad · Daily 9:00 AM – 9:00 PM.
+- Default WhatsApp pre-fill: `Hi Zaman Tyre Trader, I need tyres for my ___ (car/size). Which branch has them in stock?`
+- Trust stats: 90+ brands · 20+ years · 2 branches. NO customer count. No Google rating/aggregateRating until real data is entered in CMS.
+- All motion respects `prefers-reduced-motion`. No CLS from animations.
+- Every image needs descriptive alt text. `next/image` only.
+- Content NEVER hard-coded in components — always from Payload. Seed script provides initial data.
+- Commit after every task with `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`.
+- Docs current versions: consult context7 (`/payloadcms/payload`, `/vercel/next.js`) when an API doesn't match expectations — Payload 3 moves fast.
+
+---
+
+### Task 1: Scaffold Next.js project + design tokens
+
+**Files:**
+- Create: full Next.js scaffold in repo root (`package.json`, `tsconfig.json`, `next.config.ts`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`)
+
+**Interfaces:**
+- Produces: Tailwind tokens `bg-base`, `bg-base-2`, `text-accent`, `bg-accent`, `bg-whatsapp`, `font-display`, `font-body`, `shadow-glow`; root layout with fonts + dark bg used by every later task.
+
+- [ ] **Step 1: Scaffold**
+
+```bash
+cd /home/f4i5i/Fiverr/zaman_tyre/website
+npx create-next-app@latest . --ts --tailwind --eslint --app --src-dir --use-npm --no-import-alias --skip-install
+npm install
+npm install framer-motion gsap lenis zod
+npm install -D vitest @vitejs/plugin-react
+```
+
+(create-next-app tolerates existing `.git`/`.planning`; if it refuses on non-empty dir, scaffold in `/tmp/claude-1000/**/scratchpad/scaffold` and `rsync -a --ignore-existing` into the repo.)
+
+- [ ] **Step 2: Design tokens in `src/app/globals.css`** (Tailwind v4 CSS-first)
+
+```css
+@import "tailwindcss";
+
+@theme {
+  --color-base: #0E0E10;
+  --color-base-2: #16161a;
+  --color-base-3: #1c1c21;
+  --color-accent: #FFD200;
+  --color-whatsapp: #25D366;
+  --color-muted: #9a9aa0;
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --shadow-glow: 0 0 40px 0 rgb(255 210 0 / 0.15);
+}
+
+html { background: var(--color-base); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+```
+
+- [ ] **Step 3: Fonts + base layout in `src/app/layout.tsx`**
+
+```tsx
+import { Inter, Space_Grotesk } from 'next/font/google'
+import './globals.css'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' })
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="bg-base font-body text-white antialiased">{children}</body>
+    </html>
+  )
+}
+```
+
+- [ ] **Step 4: Verify** — `npm run build` passes; `npm run dev` shows dark page.
+- [ ] **Step 5: Commit** — `feat: scaffold Next.js 15 with dark theme tokens`
+
+---
+
+### Task 2: Payload CMS 3 — config, collections, globals, local Postgres
+
+**Files:**
+- Create: `docker-compose.yml`, `.env.example`, `.env`, `src/payload.config.ts`, `src/collections/{Services,Products,Brands,Branches,Reviews,Media,Users}.ts`, `src/globals/Settings.ts`, `src/app/(payload)/admin/[[...segments]]/page.tsx` + Payload API routes (generated by `npx create-payload-app` integration or copied from Payload's Next.js template)
+
+**Interfaces:**
+- Produces: `payload.config.ts` default export; collection slugs `services`, `products`, `brands`, `branches`, `reviews`, `media`, `users`; global slug `settings`. Field names exactly as in spec §4 (e.g. `services`: `title, slug, icon, duration, priceRange, bullets, description, faq, image, order`; `settings`: `phone, whatsappNumber, whatsappPrefill, email, hours, socials{facebook,instagram,tiktok}, stats{brands,years,branches}, googleRating, googleReviewsUrl`).
+
+- [ ] **Step 1: Local DB** — `docker-compose.yml` with `postgres:16`, db `zaman`, port 5432. `docker compose up -d`. `.env`: `DATABASE_URI=postgres://postgres:postgres@localhost:5432/zaman`, `PAYLOAD_SECRET=<openssl rand -hex 32>`.
+- [ ] **Step 2: Install Payload** — `npm install payload @payloadcms/next @payloadcms/db-postgres @payloadcms/richtext-lexical @payloadcms/storage-vercel-blob sharp`. Follow the official "install into existing Next.js app" steps (context7 `/payloadcms/payload` topic "nextjs installation"): wrap `next.config.ts` with `withPayload`, add the `(payload)` route group files.
+- [ ] **Step 3: Collections** — one file each. Example shape (Services):
+
+```ts
+import type { CollectionConfig } from 'payload'
+
+export const Services: CollectionConfig = {
+  slug: 'services',
+  admin: { useAsTitle: 'title', defaultColumns: ['title', 'priceRange', 'order'] },
+  access: { read: () => true },
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    { name: 'slug', type: 'text', required: true, unique: true },
+    { name: 'icon', type: 'select', required: true, options: ['tyre', 'balance', 'alignment', 'nitrogen', 'oil', 'rim'] },
+    { name: 'duration', type: 'text', required: true },
+    { name: 'priceRange', type: 'text', required: true },
+    { name: 'bullets', type: 'array', fields: [{ name: 'text', type: 'text', required: true }], maxRows: 4 },
+    { name: 'description', type: 'richText' },
+    { name: 'faq', type: 'array', fields: [
+      { name: 'question', type: 'text', required: true },
+      { name: 'answer', type: 'textarea', required: true },
+    ]},
+    { name: 'image', type: 'upload', relationTo: 'media' },
+    { name: 'order', type: 'number', defaultValue: 0 },
+  ],
+}
+```
+
+Products/Brands/Branches/Reviews/Media follow spec §4 fields verbatim; `media` upload collection requires `alt` text field; storage uses Vercel Blob adapter only when `BLOB_READ_WRITE_TOKEN` is set (plain local dir otherwise). All content collections get an `afterChange` hook calling `revalidatePath('/', 'layout')` (simple site-wide revalidation — 9 pages, cheap).
+- [ ] **Step 4: Verify** — `npm run dev`, open `http://localhost:3000/admin`, create first admin user, confirm all collections + Settings global appear.
+- [ ] **Step 5: Commit** — `feat: embed Payload CMS 3 with content collections and settings global`
+
+---
+
+### Task 3: Seed script + data access layer + WhatsApp util (tested)
+
+**Files:**
+- Create: `src/seed/index.ts` (run via `npm run seed` → `tsx src/seed/index.ts`), `src/lib/content.ts`, `src/lib/whatsapp.ts`, `src/lib/whatsapp.test.ts`, `vitest.config.ts`
+
+**Interfaces:**
+- Produces:
+  - `getSettings(): Promise<Settings>`, `getServices(): Promise<Service[]>` (sorted by `order`), `getService(slug)`, `getBranches()`, `getBrands()`, `getReviews(branchSlug?)`, `getProducts(filters?)` — all server-only, `getPayload({ config })` Local API.
+  - `waLink(message: string): string` → `https://wa.me/923005888776?text=<encoded>`
+  - `tyreSizeMessage(w: number, p: number, r: number): string` → `Hi Zaman Tyre Trader, I'm looking for tyres in size 195/65R15. Which branch has them in stock and what's the price?`
+  - `serviceMessage(title: string): string`, `productMessage(name: string, size?: string): string`
+
+- [ ] **Step 1: Failing tests** in `src/lib/whatsapp.test.ts`:
+
+```ts
+import { describe, expect, it } from 'vitest'
+import { waLink, tyreSizeMessage } from './whatsapp'
+
+describe('whatsapp helpers', () => {
+  it('builds wa.me link with encoded text', () => {
+    expect(waLink('hello world')).toBe('https://wa.me/923005888776?text=hello%20world')
+  })
+  it('formats tyre size as W/PRR', () => {
+    expect(tyreSizeMessage(195, 65, 15)).toContain('195/65R15')
+  })
+})
+```
+
+- [ ] **Step 2: Run** `npx vitest run` — fails (module missing).
+- [ ] **Step 3: Implement** `src/lib/whatsapp.ts` (pure functions, number constant `923005888776`). Run tests — pass.
+- [ ] **Step 4: Seed script** — idempotent (skip if `services` non-empty): the 6 services with exact PKR data from spec §3, 2 branches, 3 featured brands (Yokohama, Dunlop, Michelin), Settings global with canonical NAP/hours/stats/prefill, `googleRating: null`. Run `npm run seed`, verify in admin.
+- [ ] **Step 5: `src/lib/content.ts`** — thin typed wrappers over Local API using Payload's generated types (`payload generate:types` → `src/payload-types.ts`).
+- [ ] **Step 6: Commit** — `feat: seed data, content access layer, tested WhatsApp helpers`
+
+---
+
+### Task 4: Animation infrastructure
+
+**Files:**
+- Create: `src/components/motion/SmoothScroll.tsx` (Lenis provider, client), `src/components/motion/SectionReveal.tsx` (GSAP ScrollTrigger fade/slide-up wrapper), `src/components/motion/StatCounter.tsx` (Framer Motion `useInView` + animated count), `src/components/motion/Marquee.tsx` (CSS keyframe marquee, pauses on hover)
+
+**Interfaces:**
+- Produces: `<SmoothScroll>{children}</SmoothScroll>` (wraps body content in layout), `<SectionReveal delay?>{children}</SectionReveal>`, `<StatCounter to={90} suffix="+" label="Tyre Brands" />`, `<Marquee>{logos}</Marquee>`.
+
+- [ ] **Step 1: SmoothScroll** — Lenis `autoRaf`, syncs GSAP ScrollTrigger via `lenis.on('scroll', ScrollTrigger.update)`; disabled entirely when `matchMedia('(prefers-reduced-motion: reduce)')`.
+- [ ] **Step 2: SectionReveal** — `gsap.fromTo(el, {y: 40, opacity: 0}, {y: 0, opacity: 1, scrollTrigger: {trigger: el, start: 'top 85%'}})` inside `useGSAP`; reduced-motion → render children statically. Must not affect layout size (opacity/transform only — no CLS).
+- [ ] **Step 3: StatCounter + Marquee** — counter animates 0→N over 1.2s on first in-view; marquee duplicates children for seamless loop.
+- [ ] **Step 4: Verify** — temp demo section on `page.tsx`, scroll behavior + reduced-motion (devtools emulation) both correct. Remove demo.
+- [ ] **Step 5: Commit** — `feat: animation infrastructure (Lenis, GSAP reveal, counters, marquee)`
+
+---
+
+### Task 5: Global UI — Header, Footer, WhatsAppFloat, MobileCTABar
+
+**Files:**
+- Create: `src/components/layout/{Header,Footer,WhatsAppFloat,MobileCTABar}.tsx`, `src/components/ui/Button.tsx` (variants: `accent` yellow/dark-text, `whatsapp` green, `outline`)
+- Modify: `src/app/layout.tsx` (fetch settings, render Header/Footer/floats around children inside `<SmoothScroll>`)
+
+**Interfaces:**
+- Consumes: `getSettings()`, `waLink()`, tokens from Task 1.
+- Produces: layout shell every page renders inside; `Button` used by all later tasks.
+
+- [ ] **Step 1: Header** — sticky, translucent charcoal blur on scroll; logo "ZAMAN **TYRE**" (TYRE in accent); nav Home/Services/Products/Branches/About/Contact; desktop: green WhatsApp button + outline "Call 0300 5888776"; mobile: hamburger → full-screen overlay menu (Framer Motion slide).
+- [ ] **Step 2: Footer** — 4 columns: quick links, services (from CMS), both branch NAP blocks + hours, socials; legal row with © year + privacy/terms.
+- [ ] **Step 3: WhatsAppFloat** — fixed bottom-right green circle (56px), default prefill from settings, `aria-label="Chat on WhatsApp"`, hidden on mobile (bottom bar covers it).
+- [ ] **Step 4: MobileCTABar** — `md:hidden` fixed bottom bar, two 50% buttons: 📞 Call (`tel:`) + WhatsApp (green). Body gets bottom padding on mobile so content never hides behind it.
+- [ ] **Step 5: Verify** — build passes; check 375px and 1440px widths; tap targets ≥44px. Commit — `feat: global layout shell with conversion CTAs`
+
+---
+
+### Task 6: Home page
+
+**Files:**
+- Create: `src/components/home/{Hero,TyreFinder,ServicesGrid,WhyUs,BrandStrip,BranchesSection,ReviewsSection,CTABand}.tsx`, `src/components/cards/{ServiceCard,BranchCard,ReviewCard}.tsx`
+- Modify: `src/app/page.tsx` (assemble sections, ISR `export const revalidate = 3600`)
+
+**Interfaces:**
+- Consumes: everything from Tasks 3–5.
+- Produces: `ServiceCard`, `BranchCard`, `ReviewCard` reused by Tasks 7–10. `TyreFinder` reused by Products page: `<TyreFinder />` self-contained client component.
+
+- [ ] **Step 1: Hero** — full-viewport dark section, tyre-tread SVG texture + yellow radial glow, cinematic tyre placeholder image (from `public/`, replaced later via CMS-driven media), H1 `Tyre Shop in Wah Cantt & B-17 Islamabad`, sub copy from spec, three CTAs (WhatsApp accent-green, Call, Get Directions outline), trust chips row. GSAP parallax on background layer.
+- [ ] **Step 2: TyreFinder** — 3 animated steps (Width 155–315 step 10 / Profile 30–80 step 5 / Rim 12–22), Framer Motion step transitions, live preview `195/65R15`, final button = green WhatsApp CTA using `tyreSizeMessage()`.
+- [ ] **Step 3: ServicesGrid** — 6 `ServiceCard`s from CMS: icon (lucide map from `icon` field), title, 3 bullets, `From PKR …`, hover-lift + glow, links to `/services/[slug]`.
+- [ ] **Step 4: WhyUs** — 3 `StatCounter`s (90+/20+/2) + 4 value props (Quality First, Customer Focus, Trust & Reliability, Excellence).
+- [ ] **Step 5: BrandStrip** — `Marquee` of brand logos from CMS + caption "…and 90 more incl. imported & Chinese".
+- [ ] **Step 6: BranchesSection** — two `BranchCard`s (static map thumbnail via Google Maps embed iframe lazy-loaded, address, hours, Directions + Call buttons).
+- [ ] **Step 7: ReviewsSection** — renders `null` when no reviews in CMS (launch state); otherwise star rating cards + "Read all reviews on Google" link from settings.
+- [ ] **Step 8: CTABand** — yellow-glow band: "Need tyres today? We're open till 9pm." + WhatsApp/Call.
+- [ ] **Step 9: Verify** — build + dev walkthrough at 375/768/1440px; every CTA link correct (`tel:+923005888776`, wa.me with encoded prefill). Commit — `feat: home page with tyre finder and animated sections`
+
+---
+
+### Task 7: Services pages
+
+**Files:**
+- Create: `src/app/services/page.tsx`, `src/app/services/[slug]/page.tsx`, `src/components/services/{PricingTable,ProcessSteps,FAQAccordion}.tsx`
+
+**Interfaces:**
+- Consumes: `getServices()`, `getService(slug)`, `ServiceCard`, `serviceMessage()`.
+- Produces: `FAQAccordion` (shadcn accordion) reused nowhere else; `generateStaticParams` from CMS slugs.
+
+- [ ] **Step 1: /services** — intro + grid of all 6 + full pricing table (service/duration/price from CMS).
+- [ ] **Step 2: /services/[slug]** — H1 `<Service> in Wah Cantt & Islamabad`, hero strip, included bullets, duration + price range stat chips, 3–4 generic process steps (Inspect → Recommend → Fit/Service → Quality check), rich-text description, `FAQAccordion`, WhatsApp CTA pre-filled via `serviceMessage(title)`. `generateMetadata` per service.
+- [ ] **Step 3: Verify** — all 6 slugs render from seed; 404 for unknown slug. Commit — `feat: services listing and detail pages`
+
+---
+
+### Task 8: Products page
+
+**Files:**
+- Create: `src/app/products/page.tsx`, `src/components/products/{ProductGrid,ProductCard,CategoryChips}.tsx`
+
+**Interfaces:**
+- Consumes: `getProducts()`, `getBrands()`, `TyreFinder`, `productMessage()`.
+
+- [ ] **Step 1: Page** — TyreFinder at top ("check availability" → WhatsApp), then client-side filterable grid: category chips (Passenger, SUV/4x4, Performance, Commercial, Rims) + brand select. Cards: image, name, brand, size badge `195/65R15`, CTA "WhatsApp to confirm stock & price" via `productMessage()`. Empty-state when no products match: "Don't see your size? We stock 90+ brands — WhatsApp us."
+- [ ] **Step 2: Seed 8–10 sample products** (real common sizes/brands, no prices — price by WhatsApp) so grid isn't empty. Admin can edit/delete all.
+- [ ] **Step 3: Verify + commit** — `feat: products catalog with finder and filters`
+
+---
+
+### Task 9: Location landing pages
+
+**Files:**
+- Create: `src/app/tyre-shop-wah-cantt/page.tsx`, `src/app/tyre-shop-b-17-islamabad/page.tsx`, `src/components/locations/LocationPage.tsx` (shared template taking branch slug)
+
+**Interfaces:**
+- Consumes: `getBranches()`, `getReviews(branchSlug)`, `BranchCard` internals, JSON-LD component from Task 11.
+
+- [ ] **Step 1: Shared template** — H1 `Tyre Shop in <Area>`, branch hero, CMS rich-text local copy (seed 300+ words per branch: areas served, GT Road / B-17 landmarks, services offered, why locals choose Zaman), embedded Google Map iframe for that branch, hours/phone block, branch photos grid, branch reviews (hidden if none), CTA band.
+- [ ] **Step 2: Verify + commit** — `feat: local SEO landing pages for both branches`
+
+---
+
+### Task 10: About + Contact + quote form API
+
+**Files:**
+- Create: `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/components/forms/QuoteForm.tsx`, `src/app/api/quote/route.ts`, `src/app/api/quote/route.test.ts` (schema unit tests: `src/lib/quote-schema.ts` + `src/lib/quote-schema.test.ts`)
+
+**Interfaces:**
+- Consumes: `getServices()` (dropdown options), `waLink()`.
+- Produces: `quoteSchema` (zod): `{ fullName: string min 2, phone: string regex /^0?3\d{9}$|^\+?92 3\d{9}$/ (accepts 03XX… and +923XX…), email: optional email, service: string, message: string min 5, website: string max 0 (honeypot) }`.
+
+- [ ] **Step 1: Failing tests** for `quoteSchema`: valid input passes; bad phone fails; filled honeypot fails. Run — fail.
+- [ ] **Step 2: Implement schema** — tests pass.
+- [ ] **Step 3: API route** — parse with schema → 400 on error; in-memory rate limit (5/req/IP/10min, Map keyed by IP — fine for one Vercel instance level of traffic); send via Resend (`RESEND_API_KEY`; when unset, log payload and still return 200 so local dev works) to info@zamantyre.com, subject `Quote request: <service> — <name>`.
+- [ ] **Step 4: QuoteForm** — client component, fields per spec (Full Name*, Phone*, Email, Service* dropdown from CMS, Message*), inline zod errors, success panel: "Request sent — we'll call you back. Faster answer?" + green **Continue on WhatsApp** button carrying name/service/message via `waLink()`. Failure panel keeps WhatsApp fallback (never dead-ends).
+- [ ] **Step 5: About page** — story (single Wah Cantt shop → 2 branches), 4 values, stats counters, CTA band.
+- [ ] **Step 6: Contact page** — heading, two branch blocks + maps, hours, QuoteForm.
+- [ ] **Step 7: Verify** — vitest green; manual form submit logs payload locally. Commit — `feat: about, contact and quote form with email + WhatsApp continuation`
+
+---
+
+### Task 11: SEO layer
+
+**Files:**
+- Create: `src/components/seo/{LocalBusinessJsonLd,FAQJsonLd}.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/opengraph-image.png` (branded static OG image)
+- Modify: every page's `generateMetadata`; `src/app/layout.tsx` metadata base
+
+**Interfaces:**
+- Consumes: `getSettings()`, `getBranches()`, service FAQ data.
+
+- [ ] **Step 1: Metadata** — per-page unique titles/descriptions, location keywords front-loaded (e.g. `Tyre Shop in Wah Cantt & B-17 Islamabad | Zaman Tyre Trader`); `metadataBase` from `NEXT_PUBLIC_SITE_URL`; OG + Twitter cards.
+- [ ] **Step 2: LocalBusinessJsonLd** — `@type: AutoRepair` per branch: name, address, geo, phone, openingHoursSpecification (Mo–Su 09:00–21:00), sameAs socials; `aggregateRating` included ONLY if `settings.googleRating` non-null. Rendered on home (both) + each location page (its own).
+- [ ] **Step 3: FAQJsonLd** on service detail pages from CMS faq array.
+- [ ] **Step 4: sitemap.ts** (all public routes incl. service slugs) + robots.ts (disallow `/admin`, `/api`).
+- [ ] **Step 5: Verify** — validate JSON-LD with Google Rich Results test (paste rendered output), `curl localhost:3000/sitemap.xml`. Commit — `feat: SEO metadata, JSON-LD, sitemap, robots`
+
+---
+
+### Task 12: Legal pages, a11y/perf polish, deploy readiness
+
+**Files:**
+- Create: `src/app/privacy/page.tsx`, `src/app/terms/page.tsx`, `README.md` (setup, env vars, seed, deploy, admin guide for client), `vercel.json` (if needed)
+- Modify: anything Lighthouse flags
+
+**Interfaces:** none new.
+
+- [ ] **Step 1: Privacy + terms** — short, real copy for a local business (data from quote form: name/phone/email used only to respond; no resale).
+- [ ] **Step 2: A11y pass** — keyboard nav through header/menu/finder/form; focus states visible on dark; aria-labels on icon-only buttons; contrast check (yellow on charcoal ≥ 4.5:1 for text, muted gray ≥ 4.5:1).
+- [ ] **Step 3: Lighthouse** — `npm run build && npm start`, run Lighthouse mobile on `/`, `/services/tyre-change`, `/contact`. Fix to ≥90 all categories (typical fixes: hero image priority + sizes, defer GSAP until interaction, font `display: swap`).
+- [ ] **Step 4: README** — env table (`DATABASE_URI`, `PAYLOAD_SECRET`, `BLOB_READ_WRITE_TOKEN`, `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`), local dev (`docker compose up -d && npm run dev`), seed, Vercel + Neon + Blob + Resend setup steps, and a plain-language "How to edit your website" section for the shop admin.
+- [ ] **Step 5: Final verify** — full `npm run build`, vitest green, click every CTA on every page once. Commit — `feat: legal pages, a11y/perf polish, deployment docs`
+
+---
+
+## Self-Review Notes
+
+- Spec coverage: §4 collections → Task 2; seed →Task 3; §5 tokens → Task 1; §6 animation → Task 4; §7 global UI → Task 5, Home → Task 6, other pages → Tasks 7–10; §8 form → Task 10; §9 SEO → Task 11; §12 blockers → README (Task 12) + reviews-hidden behavior (Task 6 Step 7).
+- Launch blockers (operator, not code): real reviews + rating, real photos, Resend key/domain, Neon+Blob provisioning. Site ships functional without them; reviews section and aggregateRating stay hidden until data exists.
+- Type consistency: helper names (`waLink`, `tyreSizeMessage`, `serviceMessage`, `productMessage`), collection slugs, and token names are used identically across tasks.
