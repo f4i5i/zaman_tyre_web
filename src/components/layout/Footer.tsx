@@ -100,7 +100,7 @@ export async function Footer() {
             {[
               { href: '/products', label: 'Tyres & Rims' },
               { href: '/tyre-shop-wah-cantt', label: 'Tyre Shop Wah Cantt' },
-              { href: '/tyre-shop-b-17-islamabad', label: 'Tyre Shop B-17 Islamabad' },
+              { href: '/tyre-shop-wah-cantt-shop-2', label: 'Zaman Tyre Shop 2' },
               { href: '/about', label: 'About Us' },
               { href: '/contact', label: 'Contact & Quote' },
             ].map((l) => (

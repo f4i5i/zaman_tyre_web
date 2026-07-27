@@ -31,8 +31,8 @@ const dict = {
     'cta.whatsappSize': 'WhatsApp Your Tyre Size',
     // Hero
     'hero.eyebrow': '20+ Years of Trust on the Road',
-    'hero.h1pre': 'Tyre Shop in Wah Cantt & ',
-    'hero.h1highlight': 'B-17 Islamabad',
+    'hero.h1pre': 'Tyre Shop in ',
+    'hero.h1highlight': 'Wah Cantt',
     'hero.h1post': '',
     'hero.sub': '90+ brands in stock. Fitting, 3D alignment & balancing while you wait. Open daily 9am–9pm.',
     'hero.chipYears': '20+ years experience',
@@ -61,7 +61,7 @@ const dict = {
     'footer.services': 'Services',
     'footer.branches': 'Branches',
     'footer.quickLinks': 'Quick Links',
-    'footer.blurb': '90+ tyre brands, fitting, balancing and 3D alignment — serving Wah Cantt and Islamabad for over 20 years.',
+    'footer.blurb': '90+ tyre brands, fitting, balancing and 3D alignment — serving Wah Cantt, Taxila and Islamabad for over 20 years.',
     // Quote form
     'form.fullName': 'Full Name',
     'form.phone': 'Phone',
@@ -128,7 +128,7 @@ const dict = {
     'vp.priceTitle': 'Honest Pricing',
     'vp.priceText': 'Clear price ranges up front. Options for every budget, no pressure.',
     'vp.trustTitle': 'Trust & Reliability',
-    'vp.trustText': '20+ years serving Wah Cantt and Islamabad, two full-service branches.',
+    'vp.trustText': '20+ years serving Wah Cantt, two full-service branches in the city.',
     // Anatomy footer note
     'anatomy.note': "Tap each part of the code — it's all printed on your tyre's sidewall. Not sure what yours says? Send us a photo on WhatsApp.",
     // Services page
@@ -194,8 +194,8 @@ const dict = {
     'cta.whatsappSize': 'واٹس ایپ پر اپنا ٹائر سائز بھیجیں',
     // Hero
     'hero.eyebrow': 'سڑک پر 20+ سال کا اعتماد',
-    'hero.h1pre': 'واہ کینٹ اور ',
-    'hero.h1highlight': 'بی-17 اسلام آباد',
+    'hero.h1pre': '',
+    'hero.h1highlight': 'واہ کینٹ',
     'hero.h1post': ' میں ٹائر شاپ',
     'hero.sub': '90+ برانڈز اسٹاک میں موجود۔ فٹنگ، 3D الائنمنٹ اور بیلنسنگ — آپ کے سامنے، آپ کے انتظار میں۔ روزانہ صبح 9 سے رات 9 بجے تک کھلے ہیں۔',
     'hero.chipYears': '20+ سال کا تجربہ',
@@ -291,7 +291,7 @@ const dict = {
     'vp.priceTitle': 'دیانتدارانہ قیمتیں',
     'vp.priceText': 'قیمتیں پہلے سے واضح۔ ہر بجٹ کے لیے آپشن، کوئی دباؤ نہیں۔',
     'vp.trustTitle': 'اعتماد اور بھروسا',
-    'vp.trustText': 'واہ کینٹ اور اسلام آباد میں 20+ سال کی خدمت، دو مکمل برانچز۔',
+    'vp.trustText': 'واہ کینٹ میں 20+ سال کی خدمت، شہر میں دو مکمل برانچز۔',
     // Anatomy footer note
     'anatomy.note': 'کوڈ کے ہر حصے پر ٹیپ کریں — یہ سب آپ کے ٹائر کی سائیڈ وال پر لکھا ہے۔ اپنے ٹائر کا کوڈ سمجھ نہ آئے تو واٹس ایپ پر تصویر بھیج دیں۔',
     // Services page

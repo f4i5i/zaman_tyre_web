@@ -13,7 +13,7 @@ import type { Brand } from '@/payload-types'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Tyres & Rims in Wah Cantt & Islamabad — 90+ Brands | Zaman Tyre Trader',
+  title: 'Tyres & Rims in Wah Cantt — 90+ Brands | Zaman Tyre Trader',
   description:
     'Browse tyres and alloy rims from Yokohama, Dunlop, Michelin and 90+ brands. Passenger, SUV, performance and commercial sizes in stock at both branches.',
 }

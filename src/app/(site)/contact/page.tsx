@@ -11,9 +11,9 @@ import { waLink } from '@/lib/whatsapp'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Contact & Free Quote — Wah Cantt & B-17 Islamabad | Zaman Tyre Trader',
+  title: 'Contact & Free Quote — Wah Cantt | Zaman Tyre Trader',
   description:
-    'Get a free tyre quote from Zaman Tyre Trader. Call 0300 5888776, WhatsApp us, or visit our Wah Cantt (GT Road) or B-17 Islamabad (Multi Gardens) branch. Open daily 9am–9pm.',
+    'Get a free tyre quote from Zaman Tyre Trader. Call 0300 5888776, WhatsApp us, or visit either of our two Wah Cantt branches. Open daily 9am–9pm.',
 }
 
 export default async function ContactPage() {

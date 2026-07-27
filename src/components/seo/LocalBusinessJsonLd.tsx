@@ -16,8 +16,6 @@ export function LocalBusinessJsonLd({ branch, settings, siteUrl, pageUrl }: Prop
     settings.socials?.tiktok,
   ].filter(Boolean)
 
-  const isIslamabad = branch.slug === 'b-17-islamabad'
-
   const data = {
     '@context': 'https://schema.org',
     '@type': 'AutoRepair',
@@ -29,8 +27,8 @@ export function LocalBusinessJsonLd({ branch, settings, siteUrl, pageUrl }: Prop
     address: {
       '@type': 'PostalAddress',
       streetAddress: branch.address,
-      addressLocality: isIslamabad ? 'Islamabad' : 'Wah Cantt',
-      addressRegion: isIslamabad ? 'Islamabad Capital Territory' : 'Punjab',
+      addressLocality: 'Wah Cantt',
+      addressRegion: 'Punjab',
       addressCountry: 'PK',
     },
     ...(branch.geo?.lat && branch.geo?.lng

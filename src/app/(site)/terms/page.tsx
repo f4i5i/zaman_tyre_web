@@ -30,7 +30,7 @@ export default function TermsPage() {
           tyre or rim.
         </p>
         <h2 className="font-display text-lg font-bold text-white">Contact</h2>
-        <p>Zaman Tyre Trader · GT Road, Cantt, Wah · Block B1 Arcade, B-17 Multi Gardens, Islamabad.</p>
+        <p>Zaman Tyre Trader · GT Road, Cantt, Wah · Shop 2, Wah Cantt.</p>
       </div>
     </main>
   )

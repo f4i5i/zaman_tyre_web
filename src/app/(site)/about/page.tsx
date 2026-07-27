@@ -11,7 +11,7 @@ export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'About Zaman Tyre Trader — 20+ Years of Trust | Wah Cantt & Islamabad',
   description:
-    'From a single shop on GT Road Wah Cantt to two full-service branches. The story and values behind Zaman Tyre Trader: quality first, honest pricing, and 20+ years of trust.',
+    'From a single shop on GT Road to two full-service branches in Wah Cantt. The story and values behind Zaman Tyre Trader: quality first, honest pricing, and 20+ years of trust.',
 }
 
 const values = [
@@ -58,10 +58,9 @@ export default async function AboutPage() {
             </p>
             <p>
               That promise built a customer base that kept coming back — and sending their
-              families. Today we run two full-service branches: the original Wah Cantt shop and
-              our newer branch in B-17 Multi Gardens, Islamabad, both stocking over 90 brands
-              from premium Michelin, Yokohama and Dunlop to dependable imported and Chinese
-              options.
+              families. Today we run two full-service branches in Wah Cantt: the original GT
+              Road shop and our newer Shop 2, both stocking over 90 brands from premium
+              Michelin, Yokohama and Dunlop to dependable imported and Chinese options.
             </p>
             <p>
               Same owners, same standards, same phone number. If your car needs tyres, wheels,

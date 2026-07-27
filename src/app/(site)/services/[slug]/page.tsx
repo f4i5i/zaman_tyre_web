@@ -28,8 +28,8 @@ export async function generateMetadata({
   const service = await getService(slug)
   if (!service) return {}
   return {
-    title: `${service.title} in Wah Cantt & Islamabad — ${service.priceRange} | Zaman Tyre Trader`,
-    description: `${service.title} at Zaman Tyre Trader: ${service.priceRange}, done in ${service.duration} while you wait. Two branches — Wah Cantt & B-17 Islamabad, open daily 9am–9pm.`,
+    title: `${service.title} in Wah Cantt — ${service.priceRange} | Zaman Tyre Trader`,
+    description: `${service.title} at Zaman Tyre Trader: ${service.priceRange}, done in ${service.duration} while you wait. Two branches in Wah Cantt, open daily 9am–9pm.`,
   }
 }
 
@@ -61,7 +61,7 @@ export default async function ServiceDetailPage({
             <ServiceIcon icon={service.icon} className="size-12" />
           </div>
           <h1 className="font-display mt-5 max-w-3xl text-4xl font-bold uppercase md:text-5xl">
-            {service.title} <span className="text-accent">in Wah Cantt &amp; Islamabad</span>
+            {service.title} <span className="text-accent">in Wah Cantt</span>
           </h1>
 
           <div className="mt-6 flex flex-wrap gap-3">

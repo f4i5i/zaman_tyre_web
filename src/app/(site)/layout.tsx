@@ -39,11 +39,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Zaman Tyre Trader — Tyre Shop in Wah Cantt & B-17 Islamabad",
+    default: "Zaman Tyre Trader — Tyre Shop in Wah Cantt | 2 Branches",
     template: "%s",
   },
   description:
-    "90+ tyre brands in stock. Fitting, 3D wheel alignment & balancing while you wait. Two branches: Wah Cantt & B-17 Islamabad. Open daily 9am–9pm.",
+    "90+ tyre brands in stock. Fitting, 3D wheel alignment & balancing while you wait. Two branches in Wah Cantt, serving Taxila & Islamabad. Open daily 9am–9pm.",
   openGraph: {
     type: "website",
     siteName: "Zaman Tyre Trader",

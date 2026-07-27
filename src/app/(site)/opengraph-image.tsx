@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
-export const alt = 'Zaman Tyre Trader — Tyre Shop in Wah Cantt & B-17 Islamabad'
+export const alt = 'Zaman Tyre Trader — Tyre Shop in Wah Cantt'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -28,7 +28,7 @@ export default function OgImage() {
           ZAMAN <span style={{ color: '#FFD200', marginLeft: 20 }}>TYRE</span>
         </div>
         <div style={{ display: 'flex', fontSize: 40, marginTop: 16, color: '#d4d4d8' }}>
-          Tyre Shop in Wah Cantt &amp; B-17 Islamabad
+          Tyre Shop in Wah Cantt — 2 Branches
         </div>
         <div style={{ display: 'flex', fontSize: 28, marginTop: 40, color: '#25D366' }}>
           WhatsApp 0300 5888776 · Open Daily 9am–9pm

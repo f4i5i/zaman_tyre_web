@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/services',
     '/products',
     '/tyre-shop-wah-cantt',
-    '/tyre-shop-b-17-islamabad',
+    '/tyre-shop-wah-cantt-shop-2',
     '/about',
     '/contact',
     '/privacy',

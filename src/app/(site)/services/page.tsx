@@ -11,7 +11,7 @@ import { waLink } from '@/lib/whatsapp'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Tyre Services & Prices in Wah Cantt & Islamabad | Zaman Tyre Trader',
+  title: 'Tyre Services & Prices in Wah Cantt | Zaman Tyre Trader',
   description:
     'Tyre change, wheel balancing, 3D alignment, nitrogen air, oil change and rims — real prices, done while you wait. Two branches, open daily 9am–9pm.',
 }
