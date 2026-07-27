@@ -2,6 +2,7 @@ import { BranchCard } from '@/components/cards/BranchCard'
 import { ServiceCard } from '@/components/cards/ServiceCard'
 import { BrandStrip } from '@/components/home/BrandStrip'
 import { CTABand } from '@/components/home/CTABand'
+import { DotChecker } from '@/components/home/DotChecker'
 import { Hero } from '@/components/home/Hero'
 import { ReviewsSection } from '@/components/home/ReviewsSection'
 import { TyreAnatomy } from '@/components/home/TyreAnatomy'
@@ -150,6 +151,9 @@ export default async function Home() {
           </div>
           <SectionReveal>
             <TyreCharts />
+          </SectionReveal>
+          <SectionReveal>
+            <DotChecker />
           </SectionReveal>
         </div>
       </section>

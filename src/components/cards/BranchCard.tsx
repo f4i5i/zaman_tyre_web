@@ -1,4 +1,5 @@
 import { ClockIcon, MapPinIcon, PhoneIcon } from '@/components/icons'
+import { OpenNow } from '@/components/OpenNow'
 import { ButtonLink } from '@/components/ui/Button'
 import type { Branch } from '@/payload-types'
 
@@ -33,6 +34,7 @@ export function BranchCard({ branch, phone, telHref, hours }: Props) {
         <p className="text-muted mt-1.5 flex items-center gap-2 text-sm">
           <ClockIcon className="text-accent size-4 shrink-0" /> {hours}
         </p>
+        <OpenNow className="mt-2" />
         <div className="mt-5 flex flex-wrap gap-3">
           {branch.directionsUrl && (
             <ButtonLink variant="accent" href={branch.directionsUrl} target="_blank" rel="noopener">

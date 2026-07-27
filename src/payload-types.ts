@@ -73,6 +73,8 @@ export interface Config {
     branches: Branch;
     reviews: Review;
     vehicles: Vehicle;
+    leads: Lead;
+    clicks: Click;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -88,6 +90,8 @@ export interface Config {
     branches: BranchesSelect<false> | BranchesSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     vehicles: VehiclesSelect<false> | VehiclesSelect<true>;
+    leads: LeadsSelect<false> | LeadsSelect<true>;
+    clicks: ClicksSelect<false> | ClicksSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -343,6 +347,39 @@ export interface Vehicle {
   createdAt: string;
 }
 /**
+ * Quote requests from the website — update the status as you follow up
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads".
+ */
+export interface Lead {
+  id: number;
+  fullName: string;
+  phone: string;
+  email?: string | null;
+  service: string;
+  message?: string | null;
+  status?: ('new' | 'called' | 'converted' | 'closed') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * WhatsApp and call button taps — the site’s conversion count
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clicks".
+ */
+export interface Click {
+  id: number;
+  type: 'whatsapp' | 'call';
+  /**
+   * Page the tap happened on
+   */
+  path?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -414,6 +451,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'vehicles';
         value: number | Vehicle;
+      } | null)
+    | ({
+        relationTo: 'leads';
+        value: number | Lead;
+      } | null)
+    | ({
+        relationTo: 'clicks';
+        value: number | Click;
       } | null)
     | ({
         relationTo: 'media';
@@ -588,6 +633,30 @@ export interface VehiclesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads_select".
+ */
+export interface LeadsSelect<T extends boolean = true> {
+  fullName?: T;
+  phone?: T;
+  email?: T;
+  service?: T;
+  message?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clicks_select".
+ */
+export interface ClicksSelect<T extends boolean = true> {
+  type?: T;
+  path?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -673,6 +742,20 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Setting {
   id: number;
   /**
+   * Announcement strip under the header. Leave disabled to hide.
+   */
+  promo?: {
+    enabled?: boolean | null;
+    /**
+     * English promo text
+     */
+    textEn?: string | null;
+    /**
+     * Urdu promo text (اردو)
+     */
+    textUr?: string | null;
+  };
+  /**
    * Homepage carousel images (1920px wide works best). Replace the placeholders with real shop photos.
    */
   heroSlides?:
@@ -718,6 +801,13 @@ export interface Setting {
  * via the `definition` "settings_select".
  */
 export interface SettingsSelect<T extends boolean = true> {
+  promo?:
+    | T
+    | {
+        enabled?: T;
+        textEn?: T;
+        textUr?: T;
+      };
   heroSlides?:
     | T
     | {

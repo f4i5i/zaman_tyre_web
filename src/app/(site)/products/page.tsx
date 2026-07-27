@@ -4,6 +4,7 @@ import { CTABand } from '@/components/home/CTABand'
 import { TyreFinder } from '@/components/home/TyreFinder'
 import { SectionReveal } from '@/components/motion/SectionReveal'
 import { ProductGrid, type ProductItem } from '@/components/products/ProductGrid'
+import { UpsizeCalculator } from '@/components/products/UpsizeCalculator'
 import { getProducts, getSettings } from '@/lib/content'
 import { T } from '@/lib/i18n'
 import { waLink } from '@/lib/whatsapp'
@@ -45,6 +46,10 @@ export default async function ProductsPage() {
 
         <SectionReveal className="mt-10">
           <TyreFinder />
+        </SectionReveal>
+
+        <SectionReveal className="mt-8">
+          <UpsizeCalculator />
         </SectionReveal>
 
         <div className="mt-14">

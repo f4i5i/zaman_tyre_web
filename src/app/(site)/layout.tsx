@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Nastaliq_Urdu, Space_Grotesk } from "next/font/google";
 
+import { Analytics } from "@vercel/analytics/react";
+
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileCTABar } from "@/components/layout/MobileCTABar";
+import { PromoBanner } from "@/components/layout/PromoBanner";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { TrackClicks } from "@/components/TrackClicks";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getSettings } from "@/lib/content";
 import { LanguageProvider } from "@/lib/i18n";
@@ -68,11 +72,16 @@ export default async function RootLayout({
         <LanguageProvider>
           <SmoothScroll>
             <Header phone={settings.phone} telHref={telHref} waHref={waHref} />
+            {settings.promo?.enabled && settings.promo.textEn && (
+              <PromoBanner textEn={settings.promo.textEn} textUr={settings.promo.textUr ?? ''} />
+            )}
             <div className="flex-1">{children}</div>
             <Footer />
             <WhatsAppFloat waHref={waHref} />
             <MobileCTABar telHref={telHref} waHref={waHref} />
           </SmoothScroll>
+          <TrackClicks />
+          <Analytics />
         </LanguageProvider>
       </body>
     </html>

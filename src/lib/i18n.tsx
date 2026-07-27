@@ -148,6 +148,34 @@ const dict = {
     // About page band
     'about.bandHeading': 'Twenty years of trust, one message away',
     'about.bandSub': "Tell us what you drive — we'll take care of the rest.",
+    // Open-now indicator
+    'open.now': 'Open now — till 9pm',
+    'open.closed': 'Closed — opens 9am',
+    // DOT checker
+    'dot.title': 'How old is your tyre?',
+    'dot.sub': 'Enter the 4 digits after "DOT" on your sidewall, e.g. 2325.',
+    'dot.placeholder': 'e.g. 2325',
+    'dot.check': 'Check Age',
+    'dot.invalid': 'Enter exactly 4 digits — week (01–53) then year, like 2325.',
+    'dot.future': 'That code is in the future — double-check the digits.',
+    'dot.madeIn': 'Made in week',
+    'dot.of': 'of',
+    'dot.ageIs': 'Tyre age:',
+    'dot.years': 'years',
+    'dot.months': 'months',
+    'dot.freshVerdict': 'Fresh stock — perfectly fine to buy and use.',
+    'dot.okVerdict': 'Usable, but inspect the rubber for cracks — and don’t pay new-tyre price for it.',
+    'dot.oldVerdict': 'Over 5 years old — rubber hardens with age. Plan a replacement soon, whatever the tread looks like.',
+    // Upsize calculator
+    'up.title': 'Rim Upsize Calculator',
+    'up.sub': 'Upgrading your rims? Find the tyre size that keeps your speedometer honest.',
+    'up.current': 'Current tyre size',
+    'up.targetRim': 'New rim size',
+    'up.results': 'Best matches for',
+    'up.diff': 'diameter change',
+    'up.perfect': 'Perfect match',
+    'up.noResults': 'No safe match within 2% — that rim jump is too big for this tyre size. Ask us on WhatsApp.',
+    'up.cta': 'WhatsApp This Upgrade',
   },
   ur: {
     // Nav
@@ -283,6 +311,34 @@ const dict = {
     // About page band
     'about.bandHeading': 'بیس سال کا اعتماد، صرف ایک میسج کی دوری پر',
     'about.bandSub': 'بس بتائیں کہ آپ کیا چلاتے ہیں — باقی ہم سنبھال لیں گے۔',
+    // Open-now indicator
+    'open.now': 'ابھی کھلا ہے — رات 9 بجے تک',
+    'open.closed': 'بند ہے — صبح 9 بجے کھلے گا',
+    // DOT checker
+    'dot.title': 'آپ کا ٹائر کتنا پرانا ہے؟',
+    'dot.sub': 'سائیڈ وال پر "DOT" کے بعد والے 4 ہندسے لکھیں، مثلاً 2325۔',
+    'dot.placeholder': 'مثلاً 2325',
+    'dot.check': 'عمر چیک کریں',
+    'dot.invalid': 'بالکل 4 ہندسے لکھیں — پہلے ہفتہ (01–53) پھر سال، جیسے 2325۔',
+    'dot.future': 'یہ کوڈ مستقبل کا بن رہا ہے — ہندسے دوبارہ چیک کریں۔',
+    'dot.madeIn': 'بنایا گیا: ہفتہ',
+    'dot.of': '،سال',
+    'dot.ageIs': 'ٹائر کی عمر:',
+    'dot.years': 'سال',
+    'dot.months': 'مہینے',
+    'dot.freshVerdict': 'تازہ اسٹاک — خریدنے اور استعمال کے لیے بالکل ٹھیک۔',
+    'dot.okVerdict': 'قابلِ استعمال، مگر ربڑ میں دراڑیں چیک کریں — اور اس کی نئے ٹائر والی قیمت نہ دیں۔',
+    'dot.oldVerdict': '5 سال سے پرانا — ربڑ وقت کے ساتھ سخت ہو جاتا ہے۔ ٹریڈ جیسا بھی ہو، جلد تبدیلی کا سوچیں۔',
+    // Upsize calculator
+    'up.title': 'رم اپ سائز کیلکولیٹر',
+    'up.sub': 'رم اپ گریڈ کر رہے ہیں؟ وہ ٹائر سائز نکالیں جو آپ کا اسپیڈومیٹر درست رکھے۔',
+    'up.current': 'موجودہ ٹائر سائز',
+    'up.targetRim': 'نیا رم سائز',
+    'up.results': 'بہترین میچ برائے',
+    'up.diff': 'قطر میں فرق',
+    'up.perfect': 'بہترین میچ',
+    'up.noResults': '2% کے اندر کوئی محفوظ میچ نہیں — یہ رم جمپ اس ٹائر سائز کے لیے بہت بڑا ہے۔ واٹس ایپ پر پوچھیں۔',
+    'up.cta': 'یہ اپ گریڈ واٹس ایپ کریں',
   },
 } as const
 

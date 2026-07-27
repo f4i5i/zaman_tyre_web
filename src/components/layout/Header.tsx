@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from '@/components/icons'
+import { OpenNow } from '@/components/OpenNow'
 import { ButtonLink } from '@/components/ui/Button'
 import { LangToggle, useLang, type DictKey } from '@/lib/i18n'
 
@@ -90,6 +91,7 @@ export function Header({ phone, telHref, waHref }: Props) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <OpenNow className="text-muted" />
           <LangToggle />
           <ButtonLink variant="outline" href={telHref}>
             <PhoneIcon /> <span dir="ltr">{phone}</span>

@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server'
 
+import config from '@payload-config'
+import { getPayload } from 'payload'
+
 import { quoteSchema } from '@/lib/quote-schema'
 
 const TO_EMAIL = 'info@zamantyre.com'
@@ -41,6 +44,19 @@ export async function POST(req: Request) {
   }
 
   const { fullName, phone, email, service, message } = parsed.data
+
+  // Save the lead first — email is best-effort, the inbox in /admin is the
+  // source of truth.
+  try {
+    const payload = await getPayload({ config })
+    await payload.create({
+      collection: 'leads',
+      data: { fullName, phone, email: email || undefined, service, message },
+      overrideAccess: true,
+    })
+  } catch (err) {
+    console.error('[quote] failed to save lead', err)
+  }
 
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {

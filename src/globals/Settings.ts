@@ -10,6 +10,16 @@ export const Settings: GlobalConfig = {
   },
   fields: [
     {
+      name: 'promo',
+      type: 'group',
+      admin: { description: 'Announcement strip under the header. Leave disabled to hide.' },
+      fields: [
+        { name: 'enabled', type: 'checkbox', defaultValue: false },
+        { name: 'textEn', type: 'text', admin: { description: 'English promo text' } },
+        { name: 'textUr', type: 'text', admin: { description: 'Urdu promo text (اردو)' } },
+      ],
+    },
+    {
       name: 'heroSlides',
       type: 'array',
       maxRows: 6,

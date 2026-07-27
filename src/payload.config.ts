@@ -9,6 +9,8 @@ import sharp from 'sharp'
 
 import { Branches } from './collections/Branches'
 import { Brands } from './collections/Brands'
+import { Clicks } from './collections/Clicks'
+import { Leads } from './collections/Leads'
 import { Media } from './collections/Media'
 import { Products } from './collections/Products'
 import { Reviews } from './collections/Reviews'
@@ -33,7 +35,7 @@ export default buildConfig({
     defaultLocale: 'en',
     fallback: true,
   },
-  collections: [Services, Products, Brands, Branches, Reviews, Vehicles, Media, Users],
+  collections: [Services, Products, Brands, Branches, Reviews, Vehicles, Leads, Clicks, Media, Users],
   globals: [Settings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

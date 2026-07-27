@@ -261,6 +261,22 @@ const serviceUrdu: Record<string, { title: string; duration: string; bullets: st
   },
 }
 
+const seedPromo = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
+  const settings = await payload.findGlobal({ slug: 'settings' })
+  if (settings.promo?.textEn) return
+  payload.logger.info('Seeding sample promo…')
+  await payload.updateGlobal({
+    slug: 'settings',
+    data: {
+      promo: {
+        enabled: true,
+        textEn: 'This week: free nitrogen air with every tyre purchase 🎉',
+        textUr: 'اس ہفتے: ہر ٹائر کی خریداری پر نائٹروجن ہوا مفت 🎉',
+      },
+    },
+  })
+}
+
 const seedServiceTranslations = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
   payload.logger.info('Upserting service locales…')
   const { docs } = await payload.find({ collection: 'services', limit: 20, locale: 'en' })
@@ -341,6 +357,7 @@ export const seed = async () => {
     await seedHeroSlides(payload)
     await seedVehicles(payload)
     await seedServiceTranslations(payload)
+    await seedPromo(payload)
     return
   }
 
