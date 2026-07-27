@@ -430,7 +430,7 @@ export function LangToggle() {
     <button
       onClick={() => setLang(lang === 'en' ? 'ur' : 'en')}
       aria-label={lang === 'en' ? 'اردو میں دیکھیں' : 'Switch to English'}
-      className="border-line hover:border-accent hover:text-accent min-h-11 rounded-xl border px-3 text-sm font-semibold text-white transition-colors"
+      className="border-line hover:border-accent hover:text-accent min-h-11 rounded-full border px-3.5 text-sm font-semibold text-white transition-colors"
     >
       {lang === 'en' ? 'اردو' : 'EN'}
     </button>

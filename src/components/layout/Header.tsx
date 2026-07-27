@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -27,11 +27,26 @@ type Props = {
   waHref: string
 }
 
+const mobileMenu = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.05 } },
+}
+
+const mobileItem = {
+  hidden: { opacity: 0, x: -16 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.25, ease: 'easeOut' as const } },
+}
+
 export function Header({ phone, telHref, waHref }: Props) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [hovered, setHovered] = useState<string | null>(null)
   const pathname = usePathname()
   const { t } = useLang()
+
+  // Thin scroll-progress line along the header's bottom edge
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
 
   // Close the mobile menu on navigation — state adjustment during render
   // (React's recommended alternative to a setState-in-effect).
@@ -55,39 +70,60 @@ export function Header({ phone, telHref, waHref }: Props) {
     }
   }, [open])
 
+  // The sliding pill follows the hovered link, resting on the active page.
+  const pillTarget = hovered ?? pathname
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? 'bg-base/90 border-line border-b backdrop-blur-md' : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open
+          ? 'bg-base/85 shadow-[0_8px_30px_rgb(0_0_0/0.35)] backdrop-blur-xl'
+          : 'bg-transparent'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-20 md:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href="/" className="group flex items-center gap-2.5">
           <Image
             src="/logo-96.png"
             alt="Zaman Tyre Traders logo"
             width={40}
             height={40}
             priority
-            className="size-10 rounded-xl"
+            className="size-10 rounded-xl transition-transform duration-500 group-hover:rotate-[360deg]"
           />
           <span className="font-display text-lg font-bold tracking-wide whitespace-nowrap uppercase">
             Zaman <span className="text-accent">Tyre</span>
           </span>
         </Link>
 
-        <nav className="mx-4 hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Main">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`text-sm transition-colors hover:text-accent ${
-                pathname === item.href ? 'text-accent' : 'text-white/80'
-              }`}
-            >
-              {t(item.key)}
-            </Link>
-          ))}
+        {/* Glass nav island with sliding highlight pill */}
+        <nav
+          className="border-line/60 bg-white/[0.04] mx-4 hidden items-center rounded-full border p-1.5 backdrop-blur-md lg:flex"
+          aria-label="Main"
+          onMouseLeave={() => setHovered(null)}
+        >
+          {nav.map((item) => {
+            const active = pillTarget === item.href
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onMouseEnter={() => setHovered(item.href)}
+                className={`relative rounded-full px-3.5 py-2 text-sm whitespace-nowrap transition-colors duration-200 xl:px-4 ${
+                  pathname === item.href ? 'text-accent' : 'text-white/75 hover:text-white'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-white/10"
+                    transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }}
+                  />
+                )}
+                <span className="relative z-10">{t(item.key)}</span>
+              </Link>
+            )
+          })}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -118,6 +154,13 @@ export function Header({ phone, telHref, waHref }: Props) {
         </div>
       </div>
 
+      {/* Scroll progress line */}
+      <motion.div
+        aria-hidden="true"
+        className="bg-accent absolute inset-x-0 bottom-0 h-0.5 origin-left"
+        style={{ scaleX: progress }}
+      />
+
       <AnimatePresence>
         {open && (
           <motion.nav
@@ -128,26 +171,41 @@ export function Header({ phone, telHref, waHref }: Props) {
             transition={{ duration: 0.2 }}
             className="bg-base/95 border-line h-[calc(100dvh-4rem)] overflow-y-auto border-t backdrop-blur-md lg:hidden"
           >
-            <div className="flex flex-col gap-1 px-4 py-6">
+            <motion.div
+              variants={mobileMenu}
+              initial="hidden"
+              animate="show"
+              className="flex flex-col gap-1 px-4 py-6"
+            >
               {nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="font-display rounded-lg px-3 py-3 text-2xl font-bold uppercase transition-colors hover:text-accent"
-                >
-                  {t(item.key)}
-                </Link>
+                <motion.div key={item.href} variants={mobileItem}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={`font-display flex items-center justify-between rounded-xl px-4 py-3 text-2xl font-bold uppercase transition-colors ${
+                      pathname === item.href
+                        ? 'bg-white/5 text-accent'
+                        : 'hover:bg-white/5 hover:text-accent'
+                    }`}
+                  >
+                    {t(item.key)}
+                    <span
+                      className={`bg-accent size-1.5 rounded-full transition-opacity ${
+                        pathname === item.href ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </Link>
+                </motion.div>
               ))}
-              <div className="mt-6 flex flex-col gap-3">
+              <motion.div variants={mobileItem} className="mt-6 flex flex-col gap-3">
                 <ButtonLink variant="whatsapp" href={waHref} target="_blank" rel="noopener">
                   <WhatsAppIcon /> {t('cta.whatsappUs')}
                 </ButtonLink>
                 <ButtonLink variant="outline" href={telHref}>
                   <PhoneIcon /> {t('cta.call')} <span dir="ltr">{phone}</span>
                 </ButtonLink>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </motion.nav>
         )}
       </AnimatePresence>
