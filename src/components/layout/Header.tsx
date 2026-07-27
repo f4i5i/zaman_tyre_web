@@ -9,14 +9,15 @@ import { usePathname } from 'next/navigation'
 
 import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from '@/components/icons'
 import { ButtonLink } from '@/components/ui/Button'
+import { LangToggle, useLang, type DictKey } from '@/lib/i18n'
 
-const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/products', label: 'Products' },
-  { href: '/#branches', label: 'Branches' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+const nav: { href: string; key: DictKey }[] = [
+  { href: '/', key: 'nav.home' },
+  { href: '/services', key: 'nav.services' },
+  { href: '/products', key: 'nav.products' },
+  { href: '/#branches', key: 'nav.branches' },
+  { href: '/about', key: 'nav.about' },
+  { href: '/contact', key: 'nav.contact' },
 ]
 
 type Props = {
@@ -29,6 +30,7 @@ export function Header({ phone, telHref, waHref }: Props) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const { t } = useLang()
 
   // Close the mobile menu on navigation — state adjustment during render
   // (React's recommended alternative to a setState-in-effect).
@@ -82,29 +84,33 @@ export function Header({ phone, telHref, waHref }: Props) {
                 pathname === item.href ? 'text-accent' : 'text-white/80'
               }`}
             >
-              {item.label}
+              {t(item.key)}
             </Link>
           ))}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <LangToggle />
           <ButtonLink variant="outline" href={telHref}>
             <PhoneIcon /> {phone}
           </ButtonLink>
           <ButtonLink variant="whatsapp" href={waHref} target="_blank" rel="noopener">
-            <WhatsAppIcon /> WhatsApp
+            <WhatsAppIcon /> {t('cta.whatsapp')}
           </ButtonLink>
         </div>
 
-        <button
-          type="button"
-          className="flex size-11 items-center justify-center lg:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <CloseIcon /> : <MenuIcon />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <LangToggle />
+          <button
+            type="button"
+            className="flex size-11 items-center justify-center"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -125,15 +131,15 @@ export function Header({ phone, telHref, waHref }: Props) {
                   onClick={() => setOpen(false)}
                   className="font-display rounded-lg px-3 py-3 text-2xl font-bold uppercase transition-colors hover:text-accent"
                 >
-                  {item.label}
+                  {t(item.key)}
                 </Link>
               ))}
               <div className="mt-6 flex flex-col gap-3">
                 <ButtonLink variant="whatsapp" href={waHref} target="_blank" rel="noopener">
-                  <WhatsAppIcon /> WhatsApp Us
+                  <WhatsAppIcon /> {t('cta.whatsappUs')}
                 </ButtonLink>
                 <ButtonLink variant="outline" href={telHref}>
-                  <PhoneIcon /> Call {phone}
+                  <PhoneIcon /> {t('cta.call')} {phone}
                 </ButtonLink>
               </div>
             </div>

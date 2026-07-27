@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { HeroCarousel, type HeroSlide } from '@/components/home/HeroCarousel'
 import { MapPinIcon, PhoneIcon, WhatsAppIcon } from '@/components/icons'
 import { ButtonLink } from '@/components/ui/Button'
+import { useLang } from '@/lib/i18n'
 
 type Props = {
   phone: string
@@ -25,8 +26,9 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' as const } },
 }
 
-export function Hero({ phone, telHref, waHref, directionsHref, stats, slides = [] }: Props) {
+export function Hero({ phone, telHref, waHref, directionsHref, slides = [] }: Props) {
   const reducedMotion = useReducedMotion()
+  const { t } = useLang()
 
   return (
     <section className="tread-bg relative flex min-h-[92svh] items-center overflow-hidden">
@@ -43,39 +45,36 @@ export function Hero({ phone, telHref, waHref, directionsHref, stats, slides = [
         animate="show"
       >
         <motion.p variants={item} className="text-accent text-sm font-bold tracking-[0.2em] uppercase">
-          20+ Years of Trust on the Road
+          {t('hero.eyebrow')}
         </motion.p>
 
         <motion.h1
           variants={item}
           className="font-display mt-4 max-w-3xl text-4xl leading-[1.05] font-bold uppercase sm:text-5xl md:text-6xl"
         >
-          Tyre Shop in Wah Cantt &amp; <span className="text-accent">B-17 Islamabad</span>
+          {t('hero.h1pre')}
+          <span className="text-accent">{t('hero.h1highlight')}</span>
+          {t('hero.h1post')}
         </motion.h1>
 
         <motion.p variants={item} className="text-muted mt-5 max-w-xl text-base md:text-lg">
-          {stats.brands}+ brands in stock. Fitting, 3D alignment &amp; balancing while you wait.
-          Open daily 9am–9pm.
+          {t('hero.sub')}
         </motion.p>
 
         <motion.div variants={item} className="mt-8 flex flex-wrap gap-3">
           <ButtonLink variant="whatsapp" href={waHref} target="_blank" rel="noopener">
-            <WhatsAppIcon /> WhatsApp Your Tyre Size
+            <WhatsAppIcon /> {t('cta.whatsappSize')}
           </ButtonLink>
           <ButtonLink variant="accent" href={telHref}>
-            <PhoneIcon /> Call {phone}
+            <PhoneIcon /> {t('cta.call')} {phone}
           </ButtonLink>
           <ButtonLink variant="outline" href={directionsHref} target="_blank" rel="noopener">
-            <MapPinIcon /> Get Directions
+            <MapPinIcon /> {t('cta.directions')}
           </ButtonLink>
         </motion.div>
 
         <motion.div variants={item} className="text-muted mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          {[
-            `${stats.years}+ years experience`,
-            `${stats.branches} branches`,
-            `${stats.brands}+ tyre brands`,
-          ].map((chip) => (
+          {[t('hero.chipYears'), t('hero.chipBranches'), t('hero.chipBrands')].map((chip) => (
             <span key={chip} className="flex items-center gap-2">
               <span className="bg-accent size-1.5 rounded-full" /> {chip}
             </span>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { ClockIcon, MapPinIcon, PhoneIcon } from '@/components/icons'
 import { getBranches, getServices, getSettings } from '@/lib/content'
+import { T } from '@/lib/i18n'
 
 export async function Footer() {
   const [settings, services, branches] = await Promise.all([
@@ -34,8 +35,7 @@ export async function Footer() {
             </p>
           </div>
           <p className="text-muted mt-3 text-sm leading-relaxed">
-            90+ tyre brands, fitting, balancing and 3D alignment — serving Wah Cantt and Islamabad
-            for over 20 years.
+            <T k="footer.blurb" />
           </p>
           {socials.length > 0 && (
             <div className="mt-4 flex gap-4">
@@ -55,7 +55,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <p className="font-display text-sm font-bold tracking-wider uppercase">Services</p>
+          <p className="font-display text-sm font-bold tracking-wider uppercase"><T k="footer.services" /></p>
           <ul className="mt-4 space-y-2">
             {services.map((s) => (
               <li key={s.id}>
@@ -68,7 +68,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <p className="font-display text-sm font-bold tracking-wider uppercase">Branches</p>
+          <p className="font-display text-sm font-bold tracking-wider uppercase"><T k="footer.branches" /></p>
           <ul className="mt-4 space-y-4">
             {branches.map((b) => (
               <li key={b.id} className="text-muted text-sm">
@@ -95,7 +95,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <p className="font-display text-sm font-bold tracking-wider uppercase">Quick Links</p>
+          <p className="font-display text-sm font-bold tracking-wider uppercase"><T k="footer.quickLinks" /></p>
           <ul className="mt-4 space-y-2">
             {[
               { href: '/products', label: 'Tyres & Rims' },

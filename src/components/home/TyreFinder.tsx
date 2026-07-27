@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 import { WhatsAppIcon } from '@/components/icons'
+import { useLang } from '@/lib/i18n'
 import { formatTyreSize, tyreSizeMessage, waLink } from '@/lib/whatsapp'
 
 const WIDTHS = Array.from({ length: 17 }, (_, i) => 155 + i * 10) // 155–315
@@ -14,6 +15,7 @@ const RIMS = Array.from({ length: 11 }, (_, i) => 12 + i) // 12–22
 const steps = ['Width', 'Profile', 'Rim Size'] as const
 
 export function TyreFinder() {
+  const { t } = useLang()
   const [step, setStep] = useState(0)
   const [width, setWidth] = useState<number | null>(null)
   const [profile, setProfile] = useState<number | null>(null)
@@ -40,7 +42,8 @@ export function TyreFinder() {
     <div className="border-line bg-base-2 rounded-2xl border p-6 md:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-display text-xl font-bold uppercase md:text-2xl">
-          Find Your <span className="text-accent">Tyre Size</span>
+          {t('sec.findSizePre')}
+          <span className="text-accent">{t('sec.findSizeHl')}</span>
         </h3>
         <div className="text-lg md:text-xl">{preview}</div>
       </div>

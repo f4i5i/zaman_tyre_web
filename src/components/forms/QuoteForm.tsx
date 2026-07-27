@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react'
 
 import { WhatsAppIcon } from '@/components/icons'
+import { useLang } from '@/lib/i18n'
 import { quoteSchema } from '@/lib/quote-schema'
 import { waLink } from '@/lib/whatsapp'
 
@@ -13,6 +14,7 @@ const inputClass =
   'w-full min-h-11 rounded-xl border border-line bg-base px-4 py-2.5 text-sm text-white placeholder:text-muted focus:border-accent focus:outline-none'
 
 export function QuoteForm({ services }: { services: string[] }) {
+  const { t } = useLang()
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<FieldErrors>({})
   const [serverError, setServerError] = useState('')
@@ -57,17 +59,15 @@ export function QuoteForm({ services }: { services: string[] }) {
   if (status === 'success') {
     return (
       <div className="border-line bg-base-2 rounded-2xl border p-8 text-center">
-        <p className="font-display text-accent text-2xl font-bold">Request sent ✓</p>
-        <p className="text-muted mx-auto mt-2 max-w-sm text-sm">
-          We&apos;ll call you back during opening hours. Want a faster answer?
-        </p>
+        <p className="font-display text-accent text-2xl font-bold">{t('form.successTitle')}</p>
+        <p className="text-muted mx-auto mt-2 max-w-sm text-sm">{t('form.successSub')}</p>
         <a
           href={waContinue}
           target="_blank"
           rel="noopener"
           className="bg-whatsapp mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl px-6 text-sm font-bold text-white"
         >
-          <WhatsAppIcon /> Continue on WhatsApp
+          <WhatsAppIcon /> {t('form.continueWa')}
         </a>
       </div>
     )
@@ -88,14 +88,14 @@ export function QuoteForm({ services }: { services: string[] }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className="mb-1.5 block text-sm font-semibold">
-            Full Name <span className="text-accent">*</span>
+            {t('form.fullName')} <span className="text-accent">*</span>
           </label>
           <input id="fullName" name="fullName" required className={inputClass} placeholder="Your name" />
           {errors.fullName && <p className="text-accent mt-1 text-xs">{errors.fullName[0]}</p>}
         </div>
         <div>
           <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold">
-            Phone <span className="text-accent">*</span>
+            {t('form.phone')} <span className="text-accent">*</span>
           </label>
           <input
             id="phone"
@@ -112,25 +112,25 @@ export function QuoteForm({ services }: { services: string[] }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="email" className="mb-1.5 block text-sm font-semibold">
-            Email <span className="text-muted font-normal">(optional)</span>
+            {t('form.email')} <span className="text-muted font-normal">{t('form.optional')}</span>
           </label>
           <input id="email" name="email" type="email" className={inputClass} placeholder="you@email.com" />
           {errors.email && <p className="text-accent mt-1 text-xs">{errors.email[0]}</p>}
         </div>
         <div>
           <label htmlFor="service" className="mb-1.5 block text-sm font-semibold">
-            Service Needed <span className="text-accent">*</span>
+            {t('form.service')} <span className="text-accent">*</span>
           </label>
           <select id="service" name="service" required defaultValue="" className={inputClass}>
             <option value="" disabled>
-              Choose a service
+              {t('form.chooseService')}
             </option>
             {services.map((s) => (
               <option key={s} value={s}>
                 {s}
               </option>
             ))}
-            <option value="Other">Other / not sure</option>
+            <option value="Other">{t('form.other')}</option>
           </select>
           {errors.service && <p className="text-accent mt-1 text-xs">{errors.service[0]}</p>}
         </div>
@@ -138,7 +138,7 @@ export function QuoteForm({ services }: { services: string[] }) {
 
       <div>
         <label htmlFor="message" className="mb-1.5 block text-sm font-semibold">
-          Message <span className="text-accent">*</span>
+          {t('form.message')} <span className="text-accent">*</span>
         </label>
         <textarea
           id="message"
@@ -146,7 +146,7 @@ export function QuoteForm({ services }: { services: string[] }) {
           required
           rows={4}
           className={inputClass}
-          placeholder="Car model, tyre size if you know it, and what you need…"
+          placeholder={t('form.messagePlaceholder')}
         />
         {errors.message && <p className="text-accent mt-1 text-xs">{errors.message[0]}</p>}
       </div>
@@ -172,7 +172,7 @@ export function QuoteForm({ services }: { services: string[] }) {
         disabled={status === 'submitting'}
         className="bg-accent text-base shadow-glow min-h-12 w-full rounded-xl text-sm font-bold transition-all hover:brightness-110 disabled:opacity-60"
       >
-        {status === 'submitting' ? 'Sending…' : 'Get My Quote'}
+        {status === 'submitting' ? t('form.sending') : t('form.submit')}
       </button>
     </form>
   )

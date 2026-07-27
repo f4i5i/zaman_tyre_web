@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Noto_Nastaliq_Urdu, Space_Grotesk } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -7,6 +7,7 @@ import { MobileCTABar } from "@/components/layout/MobileCTABar";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getSettings } from "@/lib/content";
+import { LanguageProvider } from "@/lib/i18n";
 import { waLink } from "@/lib/whatsapp";
 
 import "./globals.css";
@@ -20,6 +21,12 @@ const inter = Inter({
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const notoNastaliq = Noto_Nastaliq_Urdu({
+  variable: "--font-urdu",
+  subsets: ["arabic"],
   display: "swap",
 });
 
@@ -55,16 +62,18 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${notoNastaliq.variable} h-full antialiased`}
     >
       <body className="bg-base font-body flex min-h-full flex-col pb-14 text-white md:pb-0">
-        <SmoothScroll>
-          <Header phone={settings.phone} telHref={telHref} waHref={waHref} />
-          <div className="flex-1">{children}</div>
-          <Footer />
-          <WhatsAppFloat waHref={waHref} />
-          <MobileCTABar telHref={telHref} waHref={waHref} />
-        </SmoothScroll>
+        <LanguageProvider>
+          <SmoothScroll>
+            <Header phone={settings.phone} telHref={telHref} waHref={waHref} />
+            <div className="flex-1">{children}</div>
+            <Footer />
+            <WhatsAppFloat waHref={waHref} />
+            <MobileCTABar telHref={telHref} waHref={waHref} />
+          </SmoothScroll>
+        </LanguageProvider>
       </body>
     </html>
   );

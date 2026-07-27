@@ -1,5 +1,6 @@
 import { ReviewCard } from '@/components/cards/ReviewCard'
 import { SectionReveal } from '@/components/motion/SectionReveal'
+import { T } from '@/lib/i18n'
 import type { Review } from '@/payload-types'
 
 type Props = {
@@ -16,7 +17,10 @@ export function ReviewsSection({ reviews, googleReviewsUrl }: Props) {
     <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
       <SectionReveal>
         <h2 className="font-display text-center text-3xl font-bold uppercase md:text-4xl">
-          What Drivers <span className="text-accent">Say</span>
+          <T k="sec.reviewsPre" />
+          <span className="text-accent">
+            <T k="sec.reviewsHl" />
+          </span>
         </h2>
       </SectionReveal>
       <div className="mt-10 grid gap-5 md:grid-cols-3">

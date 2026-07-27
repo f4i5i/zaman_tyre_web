@@ -20,6 +20,7 @@ import {
   getVehicles,
 } from '@/lib/content'
 import { waLink } from '@/lib/whatsapp'
+import { T } from '@/lib/i18n'
 import type { Media } from '@/payload-types'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
@@ -114,10 +115,10 @@ export default async function Home() {
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <SectionReveal>
             <h2 className="font-display text-center text-3xl font-bold uppercase md:text-4xl">
-              Complete <span className="text-accent">Wheel Care</span>
+              <T k="sec.servicesPre" /><span className="text-accent"><T k="sec.servicesHl" /></span>
             </h2>
             <p className="text-muted mx-auto mt-3 max-w-lg text-center">
-              Six services, two branches, one standard: done properly while you wait.
+              <T k="sec.servicesSub" />
             </p>
           </SectionReveal>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -134,11 +135,10 @@ export default async function Home() {
       <section className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 md:px-6" id="by-vehicle">
         <SectionReveal>
           <h2 className="font-display text-center text-3xl font-bold uppercase md:text-4xl">
-            Tyres for <span className="text-accent">Your Vehicle</span>
+            <T k="sec.vehiclePre" /><span className="text-accent"><T k="sec.vehicleHl" /></span>
           </h2>
           <p className="text-muted mx-auto mt-3 max-w-lg text-center">
-            From Mehran to Land Cruiser — search your car and see the factory size, the right
-            tyre type for your roads, and the brands we recommend.
+            <T k="sec.vehicleSub" />
           </p>
         </SectionReveal>
         <div className="mt-10">
@@ -151,11 +151,10 @@ export default async function Home() {
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <SectionReveal>
             <h2 className="font-display text-center text-3xl font-bold uppercase md:text-4xl">
-              Read Your Tyre <span className="text-accent">Like a Pro</span>
+              <T k="sec.anatomyPre" /><span className="text-accent"><T k="sec.anatomyHl" /></span>
             </h2>
             <p className="text-muted mx-auto mt-3 max-w-lg text-center">
-              Every marking on your tyre&apos;s sidewall means something — size, speed, load,
-              even the week it was made. Tap each one to decode it.
+              <T k="sec.anatomySub" />
             </p>
           </SectionReveal>
           <div className="mt-12">
@@ -192,7 +191,7 @@ export default async function Home() {
       <section className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 md:px-6" id="branches">
         <SectionReveal>
           <h2 className="font-display text-center text-3xl font-bold uppercase md:text-4xl">
-            Two Branches, <span className="text-accent">Same Standard</span>
+            <T k="sec.branchesPre" /><span className="text-accent"><T k="sec.branchesHl" /></span>
           </h2>
         </SectionReveal>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
