@@ -88,7 +88,7 @@ export async function Footer() {
             <li className="text-muted flex items-center gap-2 text-sm">
               <PhoneIcon className="text-accent size-4 shrink-0" />
               <a href={`tel:+${settings.whatsappNumber}`} className="hover:text-accent">
-                {settings.phone}
+                <span dir="ltr">{settings.phone}</span>
               </a>
             </li>
           </ul>

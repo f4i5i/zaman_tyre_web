@@ -41,7 +41,7 @@ export default async function ContactPage() {
               <WhatsAppIcon /> WhatsApp Us
             </ButtonLink>
             <ButtonLink variant="outline" href={telHref}>
-              <PhoneIcon /> {settings.phone}
+              <PhoneIcon /> <span dir="ltr">{settings.phone}</span>
             </ButtonLink>
             <span className="text-muted flex items-center gap-2 text-sm">
               <ClockIcon className="text-accent size-4" /> {settings.hours}

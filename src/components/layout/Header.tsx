@@ -92,7 +92,7 @@ export function Header({ phone, telHref, waHref }: Props) {
         <div className="hidden items-center gap-3 lg:flex">
           <LangToggle />
           <ButtonLink variant="outline" href={telHref}>
-            <PhoneIcon /> {phone}
+            <PhoneIcon /> <span dir="ltr">{phone}</span>
           </ButtonLink>
           <ButtonLink variant="whatsapp" href={waHref} target="_blank" rel="noopener">
             <WhatsAppIcon /> {t('cta.whatsapp')}
@@ -139,7 +139,7 @@ export function Header({ phone, telHref, waHref }: Props) {
                   <WhatsAppIcon /> {t('cta.whatsappUs')}
                 </ButtonLink>
                 <ButtonLink variant="outline" href={telHref}>
-                  <PhoneIcon /> {t('cta.call')} {phone}
+                  <PhoneIcon /> {t('cta.call')} <span dir="ltr">{phone}</span>
                 </ButtonLink>
               </div>
             </div>

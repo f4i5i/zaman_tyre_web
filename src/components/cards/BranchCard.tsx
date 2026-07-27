@@ -40,7 +40,7 @@ export function BranchCard({ branch, phone, telHref, hours }: Props) {
             </ButtonLink>
           )}
           <ButtonLink variant="outline" href={telHref}>
-            <PhoneIcon /> {phone}
+            <PhoneIcon /> <span dir="ltr">{phone}</span>
           </ButtonLink>
         </div>
       </div>

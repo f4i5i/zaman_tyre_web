@@ -31,7 +31,7 @@ export function CTABand({ phone, telHref, waHref, heading, sub, headingKey, subK
             <WhatsAppIcon /> {t('cta.whatsappUs')}
           </ButtonLink>
           <ButtonLink variant="accent" href={telHref}>
-            <PhoneIcon /> {t('cta.call')} {phone}
+            <PhoneIcon /> {t('cta.call')} <span dir="ltr">{phone}</span>
           </ButtonLink>
         </div>
       </div>

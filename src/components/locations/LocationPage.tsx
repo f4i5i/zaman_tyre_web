@@ -55,7 +55,7 @@ export async function LocationPage({ branchSlug }: { branchSlug: string }) {
               <ClockIcon className="text-accent size-4" /> {settings.hours}
             </span>
             <a href={telHref} className="hover:text-accent flex items-center gap-2">
-              <PhoneIcon className="text-accent size-4" /> {settings.phone}
+              <PhoneIcon className="text-accent size-4" /> <span dir="ltr">{settings.phone}</span>
             </a>
           </div>
 

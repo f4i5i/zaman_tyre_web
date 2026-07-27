@@ -66,7 +66,7 @@ export function Hero({ phone, telHref, waHref, directionsHref, slides = [] }: Pr
             <WhatsAppIcon /> {t('cta.whatsappSize')}
           </ButtonLink>
           <ButtonLink variant="accent" href={telHref}>
-            <PhoneIcon /> {t('cta.call')} {phone}
+            <PhoneIcon /> {t('cta.call')} <span dir="ltr">{phone}</span>
           </ButtonLink>
           <ButtonLink variant="outline" href={directionsHref} target="_blank" rel="noopener">
             <MapPinIcon /> {t('cta.directions')}
