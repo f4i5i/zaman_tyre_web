@@ -12,7 +12,7 @@ const WIDTHS = Array.from({ length: 17 }, (_, i) => 155 + i * 10) // 155–315
 const PROFILES = Array.from({ length: 11 }, (_, i) => 30 + i * 5) // 30–80
 const RIMS = Array.from({ length: 11 }, (_, i) => 12 + i) // 12–22
 
-const steps = ['Width', 'Profile', 'Rim Size'] as const
+const stepKeys = ['tf.width', 'tf.profile', 'tf.rim'] as const
 
 export function TyreFinder() {
   const { t } = useLang()
@@ -33,7 +33,7 @@ export function TyreFinder() {
   const complete = width !== null && profile !== null && rim !== null
 
   const preview = (
-    <span className="font-display text-accent tabular-nums">
+    <span dir="ltr" className="font-display text-accent tabular-nums">
       {width ?? '---'}/{profile ?? '--'}R{rim ?? '--'}
     </span>
   )
@@ -47,15 +47,13 @@ export function TyreFinder() {
         </h3>
         <div className="text-lg md:text-xl">{preview}</div>
       </div>
-      <p className="text-muted mt-1 text-sm">
-        Printed on your tyre sidewall, e.g. 195/65R15 — pick each number below.
-      </p>
+      <p className="text-muted mt-1 text-sm">{t('tf.sub')}</p>
 
       {/* Step tabs */}
       <div className="mt-6 flex gap-2" role="tablist" aria-label="Tyre size steps">
-        {steps.map((label, i) => (
+        {stepKeys.map((key, i) => (
           <button
-            key={label}
+            key={key}
             role="tab"
             aria-selected={step === i}
             onClick={() => setStep(i)}
@@ -67,7 +65,7 @@ export function TyreFinder() {
                   : 'border-line text-muted'
             }`}
           >
-            {values[i] !== null ? `${label}: ${values[i]}` : label}
+            {values[i] !== null ? `${t(key)}: ${values[i]}` : t(key)}
           </button>
         ))}
       </div>
@@ -106,12 +104,10 @@ export function TyreFinder() {
             rel="noopener"
             className="bg-whatsapp flex min-h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110"
           >
-            <WhatsAppIcon /> Check Availability for {formatTyreSize(width, profile, rim)}
+            <WhatsAppIcon /> {t('tf.check')} <span dir="ltr">{formatTyreSize(width, profile, rim)}</span>
           </a>
         ) : (
-          <p className="text-muted text-center text-sm">
-            Select all three numbers to check stock on WhatsApp
-          </p>
+          <p className="text-muted text-center text-sm">{t('tf.selectAll')}</p>
         )}
       </div>
     </div>

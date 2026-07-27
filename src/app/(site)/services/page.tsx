@@ -46,7 +46,7 @@ export default async function ServicesPage() {
             Price <span className="text-accent">List</span>
           </h2>
           <div className="border-line mt-6 overflow-x-auto rounded-2xl border">
-            <table className="w-full min-w-[36rem] text-left text-sm">
+            <table className="w-full min-w-[36rem] text-start text-sm">
               <thead className="bg-base-2 text-muted uppercase">
                 <tr>
                   <th className="px-5 py-3.5 font-semibold">Service</th>

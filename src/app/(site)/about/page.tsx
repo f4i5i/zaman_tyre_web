@@ -71,9 +71,9 @@ export default async function AboutPage() {
         </SectionReveal>
 
         <div className="mt-16 grid gap-8 sm:grid-cols-3">
-          <StatCounter to={stats.brands} suffix="+" label="Tyre Brands" />
-          <StatCounter to={stats.years} suffix="+" label="Years Experience" />
-          <StatCounter to={stats.branches} label="Branches" />
+          <StatCounter to={stats.brands} suffix="+" label="stats.brands" />
+          <StatCounter to={stats.years} suffix="+" label="stats.years" />
+          <StatCounter to={stats.branches} label="stats.branches" />
         </div>
 
         <SectionReveal className="mt-16">

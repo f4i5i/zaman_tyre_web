@@ -4,13 +4,16 @@ import { useEffect, useRef, useState } from 'react'
 
 import { animate, useInView, useReducedMotion } from 'framer-motion'
 
+import { useLang, type DictKey } from '@/lib/i18n'
+
 type Props = {
   to: number
   suffix?: string
-  label: string
+  label: DictKey
 }
 
 export function StatCounter({ to, suffix = '', label }: Props) {
+  const { t } = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-40px' })
   const reducedMotion = useReducedMotion()
@@ -35,7 +38,7 @@ export function StatCounter({ to, suffix = '', label }: Props) {
         {display}
         {suffix}
       </div>
-      <div className="text-muted mt-2 text-sm tracking-wide uppercase">{label}</div>
+      <div className="text-muted mt-2 text-sm tracking-wide uppercase">{t(label)}</div>
     </div>
   )
 }

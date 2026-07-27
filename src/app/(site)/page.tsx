@@ -28,23 +28,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 export const revalidate = 3600
 
 const valueProps = [
-  {
-    title: 'Quality First',
-    text: 'Only genuine tyres from authorized channels — no seconds, no fakes.',
-  },
-  {
-    title: 'While-You-Wait Service',
-    text: 'Most jobs done in under an hour with computerized equipment.',
-  },
-  {
-    title: 'Honest Pricing',
-    text: 'Clear price ranges up front. Options for every budget, no pressure.',
-  },
-  {
-    title: 'Trust & Reliability',
-    text: '20+ years serving Wah Cantt and Islamabad, two full-service branches.',
-  },
-]
+  { titleKey: 'vp.qualityTitle', textKey: 'vp.qualityText' },
+  { titleKey: 'vp.waitTitle', textKey: 'vp.waitText' },
+  { titleKey: 'vp.priceTitle', textKey: 'vp.priceText' },
+  { titleKey: 'vp.trustTitle', textKey: 'vp.trustText' },
+] as const
 
 export default async function Home() {
   const [settings, services, branches, brands, reviews, vehicleDocs] = await Promise.all([
@@ -169,16 +157,16 @@ export default async function Home() {
       {/* Why choose us */}
       <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
         <div className="grid gap-8 sm:grid-cols-3">
-          <StatCounter to={stats.brands} suffix="+" label="Tyre Brands" />
-          <StatCounter to={stats.years} suffix="+" label="Years Experience" />
-          <StatCounter to={stats.branches} label="Branches" />
+          <StatCounter to={stats.brands} suffix="+" label="stats.brands" />
+          <StatCounter to={stats.years} suffix="+" label="stats.years" />
+          <StatCounter to={stats.branches} label="stats.branches" />
         </div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {valueProps.map((prop, i) => (
-            <SectionReveal key={prop.title} delay={i * 0.08}>
+            <SectionReveal key={prop.titleKey} delay={i * 0.08}>
               <div className="border-line bg-base-2 h-full rounded-2xl border p-6">
-                <h3 className="font-display text-accent font-bold">{prop.title}</h3>
-                <p className="text-muted mt-2 text-sm leading-relaxed">{prop.text}</p>
+                <h3 className="font-display text-accent font-bold"><T k={prop.titleKey} /></h3>
+                <p className="text-muted mt-2 text-sm leading-relaxed"><T k={prop.textKey} /></p>
               </div>
             </SectionReveal>
           ))}

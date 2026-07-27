@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 import { WhatsAppIcon } from '@/components/icons'
+import { useLang, type DictKey } from '@/lib/i18n'
 import { vehicleMessage, waLink } from '@/lib/whatsapp'
 
 export type VehicleItem = {
@@ -19,18 +20,19 @@ export type VehicleItem = {
   note?: string | null
 }
 
-const typeLabels: Record<string, string> = {
-  hatchback: 'Hatchback',
-  sedan: 'Sedan',
-  crossover: 'Crossover',
-  suv: 'SUV / 4x4',
-  pickup: 'Pickup',
-  jeep: 'Jeep / Off-road',
-  van: 'Van',
-  minitruck: 'Mini Truck',
+const typeKeys: Record<string, DictKey> = {
+  hatchback: 'vf.hatchback',
+  sedan: 'vf.sedan',
+  crossover: 'vf.crossover',
+  suv: 'vf.suv',
+  pickup: 'vf.pickup',
+  jeep: 'vf.jeep',
+  van: 'vf.van',
+  minitruck: 'vf.minitruck',
 }
 
 export function VehicleFinder({ vehicles }: { vehicles: VehicleItem[] }) {
+  const { t } = useLang()
   const [query, setQuery] = useState('')
   const [type, setType] = useState('all')
 
@@ -54,23 +56,23 @@ export function VehicleFinder({ vehicles }: { vehicles: VehicleItem[] }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search your car — e.g. Corolla, Alto, Hilux…"
+          placeholder={t('vf.searchPlaceholder')}
           aria-label="Search vehicles"
           className="border-line bg-base-2 placeholder:text-muted focus:border-accent min-h-12 flex-1 rounded-xl border px-4 text-sm text-white focus:outline-none"
         />
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        {types.map((t) => (
+        {types.map((ty) => (
           <button
-            key={t}
-            onClick={() => setType(t)}
+            key={ty}
+            onClick={() => setType(ty)}
             className={`min-h-10 rounded-full border px-3.5 text-xs font-semibold transition-colors sm:text-sm ${
-              type === t
+              type === ty
                 ? 'border-accent bg-accent text-base'
                 : 'border-line text-muted hover:border-accent/50 hover:text-white'
             }`}
           >
-            {t === 'all' ? 'All Vehicles' : (typeLabels[t] ?? t)}
+            {ty === 'all' ? t('vf.all') : typeKeys[ty] ? t(typeKeys[ty]) : ty}
           </button>
         ))}
       </div>
@@ -97,7 +99,7 @@ export function VehicleFinder({ vehicles }: { vehicles: VehicleItem[] }) {
                     <h3 className="font-display text-lg font-bold">{v.model}</h3>
                   </div>
                   <span className="border-line text-muted rounded-full border px-2.5 py-1 text-[10px] font-bold tracking-wide uppercase">
-                    {typeLabels[v.type] ?? v.type}
+                    {typeKeys[v.type] ? t(typeKeys[v.type]) : v.type}
                   </span>
                 </div>
 
@@ -105,6 +107,7 @@ export function VehicleFinder({ vehicles }: { vehicles: VehicleItem[] }) {
                   {v.sizes.map((s) => (
                     <span
                       key={s.size}
+                      dir="ltr"
                       className="bg-base border-line rounded-lg border px-2.5 py-1 font-mono text-xs text-white tabular-nums"
                       title={s.note ?? undefined}
                     >
@@ -116,15 +119,15 @@ export function VehicleFinder({ vehicles }: { vehicles: VehicleItem[] }) {
 
                 <dl className="text-muted mt-3 space-y-1 text-xs leading-relaxed">
                   <div>
-                    <dt className="text-accent inline font-semibold">Tyre type: </dt>
+                    <dt className="text-accent inline font-semibold">{t('vf.tyreType')} </dt>
                     <dd className="inline">{v.tyreType}</dd>
                   </div>
                   <div>
-                    <dt className="text-accent inline font-semibold">Best for: </dt>
+                    <dt className="text-accent inline font-semibold">{t('vf.bestFor')} </dt>
                     <dd className="inline">{v.terrain}</dd>
                   </div>
                   <div>
-                    <dt className="text-accent inline font-semibold">We recommend: </dt>
+                    <dt className="text-accent inline font-semibold">{t('vf.recommend')} </dt>
                     <dd className="inline">{v.brands}</dd>
                   </div>
                   {v.note && <div className="pt-1">{v.note}</div>}
@@ -136,7 +139,7 @@ export function VehicleFinder({ vehicles }: { vehicles: VehicleItem[] }) {
                   rel="noopener"
                   className="bg-whatsapp mt-4 flex min-h-10 items-center justify-center gap-2 rounded-xl text-xs font-bold text-white transition-all hover:brightness-110"
                 >
-                  <WhatsAppIcon className="size-4" /> Get Prices for {v.model}
+                  <WhatsAppIcon className="size-4" /> {v.model} — {t('vf.getPrices')}
                 </a>
               </motion.div>
             )
@@ -146,32 +149,24 @@ export function VehicleFinder({ vehicles }: { vehicles: VehicleItem[] }) {
 
       {filtered.length === 0 && (
         <div className="border-line bg-base-2 mt-6 rounded-2xl border p-8 text-center">
-          <p className="font-semibold">We know your car — it&apos;s just not listed yet.</p>
-          <p className="text-muted mx-auto mt-2 max-w-md text-sm">
-            Message us the make and model (or a photo of the tyre sidewall) and we&apos;ll tell
-            you the right size, options and prices.
-          </p>
+          <p className="font-semibold">{t('vf.emptyTitle')}</p>
+          <p className="text-muted mx-auto mt-2 max-w-md text-sm">{t('vf.emptySub')}</p>
           <a
             href={waLink(`Hi Zaman Tyre Trader, I drive a ${query || '___'}. Which tyres do you recommend?`)}
             target="_blank"
             rel="noopener"
             className="bg-whatsapp mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-bold text-white"
           >
-            <WhatsAppIcon /> Ask About My Car
+            <WhatsAppIcon /> {t('vf.askWa')}
           </a>
         </div>
       )}
 
       {filtered.length > 12 && (
-        <p className="text-muted mt-4 text-center text-xs">
-          Showing 12 of {filtered.length} — keep typing to narrow it down.
-        </p>
+        <p className="text-muted mt-4 text-center text-xs">{t('vf.keepTyping')}</p>
       )}
 
-      <p className="text-muted mt-6 text-center text-xs">
-        Factory sizes shown — always confirm against the sticker inside your driver&apos;s door
-        or your current tyre&apos;s sidewall. Unsure? WhatsApp us a photo.
-      </p>
+      <p className="text-muted mt-6 text-center text-xs">{t('vf.disclaimer')}</p>
     </div>
   )
 }

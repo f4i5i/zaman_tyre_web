@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 
 import { WhatsAppIcon } from '@/components/icons'
+import { useLang, type DictKey } from '@/lib/i18n'
 import { formatTyreSize, productMessage, waLink } from '@/lib/whatsapp'
 
 export type ProductItem = {
@@ -16,13 +17,13 @@ export type ProductItem = {
   featured: boolean
 }
 
-const categories = [
-  { value: 'all', label: 'All' },
-  { value: 'passenger', label: 'Passenger' },
-  { value: 'suv', label: 'SUV / 4x4' },
-  { value: 'performance', label: 'Performance' },
-  { value: 'commercial', label: 'Commercial' },
-  { value: 'rims', label: 'Rims' },
+const categories: { value: string; key: DictKey }[] = [
+  { value: 'all', key: 'pg.all' },
+  { value: 'passenger', key: 'pg.passenger' },
+  { value: 'suv', key: 'pg.suv' },
+  { value: 'performance', key: 'pg.performance' },
+  { value: 'commercial', key: 'pg.commercial' },
+  { value: 'rims', key: 'pg.rims' },
 ]
 
 const sizeLabel = (p: ProductItem) => {
@@ -33,6 +34,7 @@ const sizeLabel = (p: ProductItem) => {
 }
 
 export function ProductGrid({ products, waHref }: { products: ProductItem[]; waHref: string }) {
+  const { t } = useLang()
   const [category, setCategory] = useState('all')
   const [brand, setBrand] = useState('all')
 
@@ -60,16 +62,16 @@ export function ProductGrid({ products, waHref }: { products: ProductItem[]; waH
                 : 'border-line text-muted hover:border-accent/50 hover:text-white'
             }`}
           >
-            {c.label}
+            {t(c.key)}
           </button>
         ))}
         <select
           value={brand}
           onChange={(e) => setBrand(e.target.value)}
           aria-label="Filter by brand"
-          className="border-line bg-base-2 ml-auto min-h-11 rounded-full border px-4 text-sm text-white"
+          className="border-line bg-base-2 ms-auto min-h-11 rounded-full border px-4 text-sm text-white"
         >
-          <option value="all">All brands</option>
+          <option value="all">{t('pg.allBrands')}</option>
           {brandNames.map((b) => (
             <option key={b} value={b}>
               {b}
@@ -80,18 +82,15 @@ export function ProductGrid({ products, waHref }: { products: ProductItem[]; waH
 
       {filtered.length === 0 ? (
         <div className="border-line bg-base-2 mt-8 rounded-2xl border p-10 text-center">
-          <p className="font-display text-xl font-bold">Don&apos;t see your size or brand?</p>
-          <p className="text-muted mx-auto mt-2 max-w-md text-sm">
-            We stock 90+ brands — far more than this page shows. Message us what you drive and
-            we&apos;ll send you options with prices.
-          </p>
+          <p className="font-display text-xl font-bold">{t('pg.emptyTitle')}</p>
+          <p className="text-muted mx-auto mt-2 max-w-md text-sm">{t('pg.emptySub')}</p>
           <a
             href={waHref}
             target="_blank"
             rel="noopener"
             className="bg-whatsapp mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-bold text-white"
           >
-            <WhatsAppIcon /> Ask on WhatsApp
+            <WhatsAppIcon /> {t('pg.askWa')}
           </a>
         </div>
       ) : (
@@ -117,12 +116,12 @@ export function ProductGrid({ products, waHref }: { products: ProductItem[]; waH
                   </div>
                   {product.featured && (
                     <span className="bg-accent/10 text-accent rounded-full px-3 py-1 text-xs font-bold">
-                      Popular
+                      {t('pg.popular')}
                     </span>
                   )}
                 </div>
                 {size && (
-                  <p className="border-line text-muted mt-3 inline-block w-fit rounded-full border px-3 py-1 text-sm tabular-nums">
+                  <p dir="ltr" className="border-line text-muted mt-3 inline-block w-fit rounded-full border px-3 py-1 text-sm tabular-nums">
                     {size}
                   </p>
                 )}
@@ -132,7 +131,7 @@ export function ProductGrid({ products, waHref }: { products: ProductItem[]; waH
                   rel="noopener"
                   className="bg-whatsapp mt-5 flex min-h-11 items-center justify-center gap-2 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110"
                 >
-                  <WhatsAppIcon /> Confirm Stock &amp; Price
+                  <WhatsAppIcon /> {t('pg.confirm')}
                 </a>
               </motion.div>
             )

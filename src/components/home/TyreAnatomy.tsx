@@ -4,12 +4,16 @@ import { useState } from 'react'
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 
+import { useLang, type Lang } from '@/lib/i18n'
+
+type LText = { en: string; ur: string }
+
 type Marking = {
   id: string
   token: string
-  label: string
-  meaning: string
-  detail: string
+  label: LText
+  meaning: LText
+  detail: LText
 }
 
 // Example sidewall: 195/65R15 91V, DOT week 23 of 2025.
@@ -17,50 +21,80 @@ const primary: Marking[] = [
   {
     id: 'width',
     token: '195',
-    label: 'Tread Width',
-    meaning: 'The tyre’s width in millimetres — here, 195 mm across the tread.',
-    detail:
-      'Wider tyres grip better in corners but cost a little fuel and money. Stick to the width your car’s manufacturer recommends unless you’re upgrading rims too.',
+    label: { en: 'Tread Width', ur: 'ٹریڈ کی چوڑائی' },
+    meaning: {
+      en: 'The tyre’s width in millimetres — here, 195 mm across the tread.',
+      ur: 'ٹائر کی چوڑائی ملی میٹر میں — یہاں ٹریڈ کی چوڑائی 195 ملی میٹر ہے۔',
+    },
+    detail: {
+      en: 'Wider tyres grip better in corners but cost a little fuel and money. Stick to the width your car’s manufacturer recommends unless you’re upgrading rims too.',
+      ur: 'چوڑے ٹائر موڑ پر بہتر گرفت دیتے ہیں مگر تھوڑا زیادہ پیٹرول اور پیسہ خرچ کراتے ہیں۔ جب تک رم بھی اپ گریڈ نہ کریں، گاڑی ساز کمپنی کی تجویز کردہ چوڑائی پر ہی رہیں۔',
+    },
   },
   {
     id: 'profile',
     token: '65',
-    label: 'Aspect Ratio',
-    meaning: 'Sidewall height as a percentage of the width — 65% of 195 mm ≈ 127 mm tall.',
-    detail:
-      'A lower number (45, 50) looks sporty and steers sharper but rides firmer and risks rim damage on potholes. Higher numbers ride softer — better for Pakistani roads.',
+    label: { en: 'Aspect Ratio', ur: 'اسپیکٹ ریشو' },
+    meaning: {
+      en: 'Sidewall height as a percentage of the width — 65% of 195 mm ≈ 127 mm tall.',
+      ur: 'سائیڈ وال کی اونچائی، چوڑائی کے فیصد میں — 195 کا 65% یعنی تقریباً 127 ملی میٹر۔',
+    },
+    detail: {
+      en: 'A lower number (45, 50) looks sporty and steers sharper but rides firmer and risks rim damage on potholes. Higher numbers ride softer — better for Pakistani roads.',
+      ur: 'کم نمبر (45، 50) اسپورٹی لگتا ہے اور اسٹیئرنگ تیز ہوتی ہے، مگر سواری سخت اور گڑھوں پر رم خراب ہونے کا خطرہ۔ زیادہ نمبر نرم سواری دیتا ہے — پاکستانی سڑکوں کے لیے بہتر۔',
+    },
   },
   {
     id: 'construction',
     token: 'R',
-    label: 'Radial',
-    meaning: 'How the internal plies are built. R = radial — the modern standard.',
-    detail:
-      'Radial tyres run cooler, last longer and ride better than old bias-ply designs. Practically every passenger tyre we sell is radial.',
+    label: { en: 'Radial', ur: 'ریڈیل ساخت' },
+    meaning: {
+      en: 'How the internal plies are built. R = radial — the modern standard.',
+      ur: 'اندرونی پلائیز کی بناوٹ۔ R یعنی ریڈیل — آج کا معیاری طریقہ۔',
+    },
+    detail: {
+      en: 'Radial tyres run cooler, last longer and ride better than old bias-ply designs. Practically every passenger tyre we sell is radial.',
+      ur: 'ریڈیل ٹائر کم گرم ہوتے ہیں، زیادہ چلتے ہیں اور پرانی بائس پلائی ساخت سے بہتر سواری دیتے ہیں۔ ہمارے تقریباً تمام پسنجر ٹائر ریڈیل ہیں۔',
+    },
   },
   {
     id: 'rim',
     token: '15',
-    label: 'Rim Diameter',
-    meaning: 'The wheel size this tyre fits, in inches — this one fits a 15" rim.',
-    detail:
-      'This must exactly match your rim. Changing rim size means changing tyre size too — we’ll calculate the right combination so your speedometer stays accurate.',
+    label: { en: 'Rim Diameter', ur: 'رم کا سائز' },
+    meaning: {
+      en: 'The wheel size this tyre fits, in inches — this one fits a 15" rim.',
+      ur: 'یہ ٹائر جس رم پر فٹ ہوتا ہے، انچ میں — یہ والا 15 انچ رم کے لیے ہے۔',
+    },
+    detail: {
+      en: 'This must exactly match your rim. Changing rim size means changing tyre size too — we’ll calculate the right combination so your speedometer stays accurate.',
+      ur: 'یہ آپ کے رم سے بالکل میچ ہونا چاہیے۔ رم بدلیں تو ٹائر سائز بھی بدلتا ہے — ہم صحیح کمبی نیشن نکال دیتے ہیں تاکہ اسپیڈومیٹر درست رہے۔',
+    },
   },
   {
     id: 'load',
     token: '91',
-    label: 'Load Index',
-    meaning: 'How much weight one tyre can safely carry — 91 means 615 kg per tyre.',
-    detail:
-      'Common values: 82 = 475 kg, 91 = 615 kg, 100 = 800 kg. Never fit a lower load index than your car requires — especially on loaded SUVs, pickups and vans.',
+    label: { en: 'Load Index', ur: 'لوڈ انڈیکس' },
+    meaning: {
+      en: 'How much weight one tyre can safely carry — 91 means 615 kg per tyre.',
+      ur: 'ایک ٹائر کتنا وزن محفوظ طریقے سے اٹھا سکتا ہے — 91 یعنی 615 کلوگرام فی ٹائر۔',
+    },
+    detail: {
+      en: 'Common values: 82 = 475 kg, 91 = 615 kg, 100 = 800 kg. Never fit a lower load index than your car requires — especially on loaded SUVs, pickups and vans.',
+      ur: 'عام نمبر: 82 = 475 کلو، 91 = 615 کلو، 100 = 800 کلو۔ گاڑی کی ضرورت سے کم لوڈ انڈیکس کبھی نہ لگوائیں — خاص طور پر لدی ہوئی SUV، پک اپ اور وین پر۔',
+    },
   },
   {
     id: 'speed',
     token: 'V',
-    label: 'Speed Rating',
-    meaning: 'The maximum safe sustained speed — V means up to 240 km/h.',
-    detail:
-      'Common ratings: T = 190 km/h, H = 210 km/h, V = 240 km/h, W = 270 km/h. Fit at least what your car came with; a higher rating is always safe.',
+    label: { en: 'Speed Rating', ur: 'رفتار ریٹنگ' },
+    meaning: {
+      en: 'The maximum safe sustained speed — V means up to 240 km/h.',
+      ur: 'زیادہ سے زیادہ محفوظ رفتار — V یعنی 240 کلومیٹر فی گھنٹہ تک۔',
+    },
+    detail: {
+      en: 'Common ratings: T = 190 km/h, H = 210 km/h, V = 240 km/h, W = 270 km/h. Fit at least what your car came with; a higher rating is always safe.',
+      ur: 'عام ریٹنگز: T = 190، H = 210، V = 240، W = 270 کلومیٹر فی گھنٹہ۔ کم از کم وہی ریٹنگ لگوائیں جو گاڑی کے ساتھ آئی تھی؛ زیادہ ریٹنگ ہمیشہ محفوظ ہے۔',
+    },
   },
 ]
 
@@ -68,34 +102,54 @@ const secondary: Marking[] = [
   {
     id: 'dot',
     token: 'DOT ··· 2325',
-    label: 'Manufacture Date',
-    meaning: 'The last 4 digits are week + year: 2325 = week 23 of 2025.',
-    detail:
-      'Rubber ages even in storage. Always check this before buying — we show you the DOT date on every tyre, and never sell old stock as fresh. Avoid tyres older than a couple of years at purchase.',
+    label: { en: 'Manufacture Date', ur: 'تیاری کی تاریخ' },
+    meaning: {
+      en: 'The last 4 digits are week + year: 2325 = week 23 of 2025.',
+      ur: 'آخری 4 ہندسے ہفتہ + سال ہیں: 2325 یعنی 2025 کا 23واں ہفتہ۔',
+    },
+    detail: {
+      en: 'Rubber ages even in storage. Always check this before buying — we show you the DOT date on every tyre, and never sell old stock as fresh. Avoid tyres older than a couple of years at purchase.',
+      ur: 'ربڑ گودام میں پڑے پڑے بھی پرانا ہوتا ہے۔ خریدنے سے پہلے یہ ضرور دیکھیں — ہم ہر ٹائر کی DOT تاریخ دکھاتے ہیں اور پرانا مال نیا بنا کر کبھی نہیں بیچتے۔ خریداری کے وقت دو تین سال سے پرانے ٹائر سے پرہیز کریں۔',
+    },
   },
   {
     id: 'treadwear',
     token: 'TREADWEAR 400',
-    label: 'Treadwear Rating',
-    meaning: 'Relative tyre life — higher lasts longer. 400 lasts twice as long as 200.',
-    detail:
-      'Long-life touring tyres run 400–600. Sporty, grippy tyres run 200–300. Pick by how many kilometres you drive per year.',
+    label: { en: 'Treadwear Rating', ur: 'ٹریڈ ویئر ریٹنگ' },
+    meaning: {
+      en: 'Relative tyre life — higher lasts longer. 400 lasts twice as long as 200.',
+      ur: 'ٹائر کی نسبتی عمر — نمبر جتنا زیادہ، ٹائر اتنا زیادہ چلے گا۔ 400 والا 200 سے دگنا چلتا ہے۔',
+    },
+    detail: {
+      en: 'Long-life touring tyres run 400–600. Sporty, grippy tyres run 200–300. Pick by how many kilometres you drive per year.',
+      ur: 'لمبی عمر والے ٹورنگ ٹائر 400–600 میں آتے ہیں۔ اسپورٹی، زیادہ گرفت والے 200–300 میں۔ سال میں جتنے کلومیٹر چلاتے ہیں، اسی حساب سے انتخاب کریں۔',
+    },
   },
   {
     id: 'ms',
     token: 'M+S',
-    label: 'Mud & Snow',
-    meaning: 'The tread is designed to bite in mud and light snow.',
-    detail:
-      'Useful for Murree trips and hilly northern roads. For serious off-road, look for A/T (all-terrain) or M/T (mud-terrain) patterns instead.',
+    label: { en: 'Mud & Snow', ur: 'کیچڑ اور برف' },
+    meaning: {
+      en: 'The tread is designed to bite in mud and light snow.',
+      ur: 'یہ ٹریڈ کیچڑ اور ہلکی برف میں گرفت کے لیے بنایا گیا ہے۔',
+    },
+    detail: {
+      en: 'Useful for Murree trips and hilly northern roads. For serious off-road, look for A/T (all-terrain) or M/T (mud-terrain) patterns instead.',
+      ur: 'مری اور شمالی پہاڑی سڑکوں کے لیے مفید۔ سخت آف روڈنگ کے لیے A/T (آل ٹیرین) یا M/T (مڈ ٹیرین) پیٹرن دیکھیں۔',
+    },
   },
   {
     id: 'pressure',
     token: 'MAX 44 PSI',
-    label: 'Max Pressure',
-    meaning: 'The most air the tyre can hold — NOT your daily pressure.',
-    detail:
-      'Your daily pressure is on the sticker inside the driver’s door (usually 30–35 psi). Over-inflating to the max wears the centre of the tread and ruins the ride.',
+    label: { en: 'Max Pressure', ur: 'زیادہ سے زیادہ ہوا' },
+    meaning: {
+      en: 'The most air the tyre can hold — NOT your daily pressure.',
+      ur: 'ٹائر زیادہ سے زیادہ جتنی ہوا برداشت کر سکتا ہے — یہ روزانہ کی ہوا نہیں ہے۔',
+    },
+    detail: {
+      en: 'Your daily pressure is on the sticker inside the driver’s door (usually 30–35 psi). Over-inflating to the max wears the centre of the tread and ruins the ride.',
+      ur: 'روزانہ کی ہوا ڈرائیور کے دروازے کے اندر والے اسٹیکر پر لکھی ہوتی ہے (عموماً 30–35 psi)۔ زیادہ سے زیادہ حد تک ہوا بھرنے سے ٹریڈ کا درمیانی حصہ گھستا ہے اور سواری خراب ہوتی ہے۔',
+    },
   },
 ]
 
@@ -145,8 +199,10 @@ function TyreGraphic({ spinning }: { spinning: boolean }) {
 }
 
 export function TyreAnatomy() {
+  const { t, lang } = useLang()
   const [active, setActive] = useState<Marking>(primary[0])
   const reducedMotion = useReducedMotion()
+  const L = (text: { en: string; ur: string }) => text[lang as Lang]
 
   const tokenButton = (m: Marking, size: 'lg' | 'sm') => (
     <button
@@ -160,6 +216,7 @@ export function TyreAnatomy() {
           ? 'border-accent bg-accent text-base shadow-glow'
           : 'border-line bg-base-2 hover:border-accent/50 text-white'
       }`}
+      dir="ltr"
     >
       {m.token}
     </button>
@@ -191,17 +248,14 @@ export function TyreAnatomy() {
             className="border-line bg-base-2 mt-6 rounded-2xl border p-6"
           >
             <p className="text-accent text-xs font-bold tracking-widest uppercase">
-              {active.label}
+              {L(active.label)}
             </p>
-            <p className="mt-2 font-semibold text-white">{active.meaning}</p>
-            <p className="text-muted mt-3 text-sm leading-relaxed">{active.detail}</p>
+            <p className="mt-2 font-semibold text-white">{L(active.meaning)}</p>
+            <p className="text-muted mt-3 text-sm leading-relaxed">{L(active.detail)}</p>
           </motion.div>
         </AnimatePresence>
 
-        <p className="text-muted mt-4 text-xs">
-          Tap each part of the code — it&apos;s all printed on your tyre&apos;s sidewall. Not sure
-          what yours says? Send us a photo on WhatsApp.
-        </p>
+        <p className="text-muted mt-4 text-xs">{t('anatomy.note')}</p>
       </div>
     </div>
   )
