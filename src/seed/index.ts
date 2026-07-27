@@ -227,8 +227,10 @@ const seedProducts = async (payload: Awaited<ReturnType<typeof getPayload>>) => 
 // these with real branch photos via Settings → Hero Slides.
 const heroImages = [
   { file: 'hero-tyres.jpg', alt: 'Stacks of new tyres with fresh tread at the tyre shop' },
+  { file: 'hero-amg.jpg', alt: 'Red performance car on black alloy wheels parked by a forest road' },
   { file: 'hero-car.jpg', alt: 'Black performance car driving on the highway at dusk' },
-  { file: 'hero-engine.jpg', alt: 'Close-up of a well-maintained car engine bay' },
+  { file: 'hero-suv.jpg', alt: 'White SUV with prominent black wheels on a gravel road' },
+  { file: 'hero-bmw.jpg', alt: 'Grey coupe with dark alloy wheels at sunset' },
 ]
 
 // Urdu translations for the card-level service fields. Written every run
