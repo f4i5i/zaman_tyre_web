@@ -226,11 +226,11 @@ const seedProducts = async (payload: Awaited<ReturnType<typeof getPayload>>) => 
 // Placeholder hero images (Unsplash, free license) — the shop admin replaces
 // these with real branch photos via Settings → Hero Slides.
 const heroImages = [
+  { file: 'hero-shop-stack.jpg', alt: 'Wall of new branded tyres with size labels inside the tyre shop' },
   { file: 'hero-tyres.jpg', alt: 'Stacks of new tyres with fresh tread at the tyre shop' },
+  { file: 'hero-warehouse.jpg', alt: 'Warehouse stacks of new tyres showing different tread patterns' },
   { file: 'hero-amg.jpg', alt: 'Red performance car on black alloy wheels parked by a forest road' },
-  { file: 'hero-car.jpg', alt: 'Black performance car driving on the highway at dusk' },
   { file: 'hero-suv.jpg', alt: 'White SUV with prominent black wheels on a gravel road' },
-  { file: 'hero-bmw.jpg', alt: 'Grey coupe with dark alloy wheels at sunset' },
 ]
 
 // Urdu translations for the card-level service fields. Written every run

@@ -81,8 +81,8 @@ export function Header({ phone, telHref, waHref }: Props) {
           : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-20 md:px-6">
-        <Link href="/" className="group flex items-center gap-2.5">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:h-20 md:px-6">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5">
           <Image
             src="/logo-96.png"
             alt="Zaman Tyre Traders logo"
@@ -91,7 +91,7 @@ export function Header({ phone, telHref, waHref }: Props) {
             priority
             className="size-10 rounded-xl transition-transform duration-500 group-hover:rotate-[360deg]"
           />
-          <span className="font-display text-lg font-bold tracking-wide whitespace-nowrap uppercase">
+          <span className="font-display text-lg font-bold tracking-wide whitespace-nowrap uppercase lg:hidden xl:inline-block">
             Zaman <span className="text-accent">Tyre</span>
           </span>
         </Link>
@@ -109,7 +109,7 @@ export function Header({ phone, telHref, waHref }: Props) {
                 key={item.href}
                 href={item.href}
                 onMouseEnter={() => setHovered(item.href)}
-                className={`relative rounded-full px-3.5 py-2 text-sm whitespace-nowrap transition-colors duration-200 xl:px-4 ${
+                className={`relative rounded-full px-3 py-2 text-sm whitespace-nowrap transition-colors duration-200 xl:px-4 ${
                   pathname === item.href ? 'text-accent' : 'text-white/75 hover:text-white'
                 }`}
               >
@@ -126,9 +126,9 @@ export function Header({ phone, telHref, waHref }: Props) {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          {/* Needs a wide viewport — below xl it collides with the nav */}
-          <div className="hidden xl:block">
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+          {/* Needs a very wide viewport — below 2xl it collides with the nav */}
+          <div className="hidden 2xl:block">
             <OpenNow className="text-muted" />
           </div>
           <LangToggle />
