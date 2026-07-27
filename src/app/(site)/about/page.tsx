@@ -96,8 +96,8 @@ export default async function AboutPage() {
           phone={settings.phone}
           telHref={telHref}
           waHref={waHref}
-          heading="Twenty years of trust, one message away"
-          sub="Tell us what you drive — we'll take care of the rest."
+          headingKey="about.bandHeading"
+          subKey="about.bandSub"
         />
       </div>
     </main>

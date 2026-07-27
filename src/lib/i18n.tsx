@@ -131,6 +131,23 @@ const dict = {
     'vp.trustText': '20+ years serving Wah Cantt and Islamabad, two full-service branches.',
     // Anatomy footer note
     'anatomy.note': "Tap each part of the code — it's all printed on your tyre's sidewall. Not sure what yours says? Send us a photo on WhatsApp.",
+    // Services page
+    'svc.h1pre': 'Services & ',
+    'svc.h1hl': 'Prices',
+    'svc.intro': 'Every price below is a real range, not a teaser. The exact quote depends on your vehicle and tyre choice — WhatsApp us for a fixed price in minutes.',
+    'svc.pricePre': 'Price ',
+    'svc.priceHl': 'List',
+    'svc.bandHeading': 'Not sure what you need?',
+    'svc.bandSub': "Describe the problem on WhatsApp — vibration, pulling, worn tyres — and we'll tell you what it needs and what it costs.",
+    // Products page
+    'prod.h1pre': 'Tyres & ',
+    'prod.h1hl': 'Rims',
+    'prod.intro': "A sample of what's on our shelves — 90+ brands in stock across both branches. Every price is confirmed on WhatsApp before you drive in.",
+    'prod.bandHeading': 'Want it fitted today?',
+    'prod.bandSub': "Confirm stock on WhatsApp, drive in, and we'll have you back on the road within the hour.",
+    // About page band
+    'about.bandHeading': 'Twenty years of trust, one message away',
+    'about.bandSub': "Tell us what you drive — we'll take care of the rest.",
   },
   ur: {
     // Nav
@@ -249,6 +266,23 @@ const dict = {
     'vp.trustText': 'واہ کینٹ اور اسلام آباد میں 20+ سال کی خدمت، دو مکمل برانچز۔',
     // Anatomy footer note
     'anatomy.note': 'کوڈ کے ہر حصے پر ٹیپ کریں — یہ سب آپ کے ٹائر کی سائیڈ وال پر لکھا ہے۔ اپنے ٹائر کا کوڈ سمجھ نہ آئے تو واٹس ایپ پر تصویر بھیج دیں۔',
+    // Services page
+    'svc.h1pre': 'سروسز اور ',
+    'svc.h1hl': 'قیمتیں',
+    'svc.intro': 'نیچے دی گئی ہر قیمت اصل رینج ہے، محض دکھاوا نہیں۔ حتمی قیمت آپ کی گاڑی اور ٹائر کے انتخاب پر منحصر ہے — چند منٹ میں پکی قیمت کے لیے ہمیں واٹس ایپ کریں۔',
+    'svc.pricePre': 'قیمتوں کی ',
+    'svc.priceHl': 'فہرست',
+    'svc.bandHeading': 'سمجھ نہیں آ رہا کیا چاہیے؟',
+    'svc.bandSub': 'مسئلہ واٹس ایپ پر بتائیں — تھرتھراہٹ، گاڑی کا ایک طرف کھنچنا، گھسے ہوئے ٹائر — ہم بتائیں گے کہ کیا کرانا ہے اور کتنے کا۔',
+    // Products page
+    'prod.h1pre': 'ٹائر اور ',
+    'prod.h1hl': 'رمز',
+    'prod.intro': 'ہماری شیلف کا ایک نمونہ — دونوں برانچوں میں 90+ برانڈز اسٹاک میں۔ آنے سے پہلے ہر قیمت واٹس ایپ پر کنفرم کی جاتی ہے۔',
+    'prod.bandHeading': 'آج ہی فٹ کروانا ہے؟',
+    'prod.bandSub': 'واٹس ایپ پر اسٹاک کنفرم کریں، تشریف لائیں، اور ایک گھنٹے کے اندر واپس سڑک پر ہوں۔',
+    // About page band
+    'about.bandHeading': 'بیس سال کا اعتماد، صرف ایک میسج کی دوری پر',
+    'about.bandSub': 'بس بتائیں کہ آپ کیا چلاتے ہیں — باقی ہم سنبھال لیں گے۔',
   },
 } as const
 

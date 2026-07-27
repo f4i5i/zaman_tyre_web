@@ -5,6 +5,7 @@ import { CTABand } from '@/components/home/CTABand'
 import { SectionReveal } from '@/components/motion/SectionReveal'
 import { PricingTable } from '@/components/services/PricingTable'
 import { getServicesBilingual, getSettings } from '@/lib/content'
+import { T } from '@/lib/i18n'
 import { waLink } from '@/lib/whatsapp'
 
 export const revalidate = 3600
@@ -25,11 +26,10 @@ export default async function ServicesPage() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionReveal>
           <h1 className="font-display max-w-2xl text-4xl font-bold uppercase md:text-5xl">
-            Services &amp; <span className="text-accent">Prices</span>
+            <T k="svc.h1pre" /><span className="text-accent"><T k="svc.h1hl" /></span>
           </h1>
           <p className="text-muted mt-4 max-w-xl">
-            Every price below is a real range, not a teaser. The exact quote depends on your
-            vehicle and tyre choice — WhatsApp us for a fixed price in minutes.
+            <T k="svc.intro" />
           </p>
         </SectionReveal>
 
@@ -44,7 +44,7 @@ export default async function ServicesPage() {
         {/* Pricing table */}
         <SectionReveal className="mt-16">
           <h2 className="font-display text-2xl font-bold uppercase">
-            Price <span className="text-accent">List</span>
+            <T k="svc.pricePre" /><span className="text-accent"><T k="svc.priceHl" /></span>
           </h2>
           <PricingTable services={services} />
         </SectionReveal>
@@ -55,8 +55,8 @@ export default async function ServicesPage() {
           phone={settings.phone}
           telHref={telHref}
           waHref={waHref}
-          heading="Not sure what you need?"
-          sub="Describe the problem on WhatsApp — vibration, pulling, worn tyres — and we'll tell you what it needs and what it costs."
+          headingKey="svc.bandHeading"
+          subKey="svc.bandSub"
         />
       </div>
     </main>

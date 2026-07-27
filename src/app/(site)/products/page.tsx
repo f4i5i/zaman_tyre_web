@@ -5,6 +5,7 @@ import { TyreFinder } from '@/components/home/TyreFinder'
 import { SectionReveal } from '@/components/motion/SectionReveal'
 import { ProductGrid, type ProductItem } from '@/components/products/ProductGrid'
 import { getProducts, getSettings } from '@/lib/content'
+import { T } from '@/lib/i18n'
 import { waLink } from '@/lib/whatsapp'
 import type { Brand } from '@/payload-types'
 
@@ -35,11 +36,10 @@ export default async function ProductsPage() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionReveal>
           <h1 className="font-display max-w-2xl text-4xl font-bold uppercase md:text-5xl">
-            Tyres &amp; <span className="text-accent">Rims</span>
+            <T k="prod.h1pre" /><span className="text-accent"><T k="prod.h1hl" /></span>
           </h1>
           <p className="text-muted mt-4 max-w-xl">
-            A sample of what&apos;s on our shelves — {settings.stats?.brands ?? 90}+ brands in
-            stock across both branches. Every price is confirmed on WhatsApp before you drive in.
+            <T k="prod.intro" />
           </p>
         </SectionReveal>
 
@@ -57,8 +57,8 @@ export default async function ProductsPage() {
           phone={settings.phone}
           telHref={telHref}
           waHref={waHref}
-          heading="Want it fitted today?"
-          sub="Confirm stock on WhatsApp, drive in, and we'll have you back on the road within the hour."
+          headingKey="prod.bandHeading"
+          subKey="prod.bandSub"
         />
       </div>
     </main>
