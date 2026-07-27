@@ -6,11 +6,12 @@ import type { Review } from '@/payload-types'
 type Props = {
   reviews: Review[]
   googleReviewsUrl?: string | null
+  googleRating?: number | null
 }
 
 // Renders nothing until real reviews exist in the CMS — never an empty
 // or fabricated reviews widget.
-export function ReviewsSection({ reviews, googleReviewsUrl }: Props) {
+export function ReviewsSection({ reviews, googleReviewsUrl, googleRating }: Props) {
   if (reviews.length === 0) return null
 
   return (
@@ -22,6 +23,19 @@ export function ReviewsSection({ reviews, googleReviewsUrl }: Props) {
             <T k="sec.reviewsHl" />
           </span>
         </h2>
+        {googleRating && (
+          <p className="mt-4 flex items-center justify-center gap-2">
+            <span className="border-line bg-base-2 flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold">
+              <span className="text-accent" aria-hidden="true">
+                ★
+              </span>
+              <span dir="ltr" className="tabular-nums">
+                {googleRating.toFixed(1)} / 5
+              </span>
+              <span className="text-muted font-normal">· Google</span>
+            </span>
+          </p>
+        )}
       </SectionReveal>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
         {reviews.slice(0, 6).map((review, i) => (

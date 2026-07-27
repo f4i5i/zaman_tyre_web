@@ -48,7 +48,9 @@ export function LocalBusinessJsonLd({ branch, settings, siteUrl, pageUrl }: Prop
     },
     priceRange: 'PKR 800 – 180,000',
     ...(sameAs.length > 0 ? { sameAs } : {}),
-    ...(settings.googleRating
+    // The Google rating belongs to the Shop 1 (GT Road) listing — never
+    // claim it for other branches' schema.
+    ...(settings.googleRating && branch.slug === 'wah-cantt'
       ? {
           aggregateRating: {
             '@type': 'AggregateRating',

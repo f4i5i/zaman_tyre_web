@@ -200,7 +200,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <ReviewsSection reviews={reviews} googleReviewsUrl={settings.googleReviewsUrl} />
+      <ReviewsSection
+        reviews={reviews}
+        googleReviewsUrl={settings.googleReviewsUrl}
+        googleRating={settings.googleRating}
+      />
 
       <CTABand phone={settings.phone} telHref={telHref} waHref={waHref} />
     </main>

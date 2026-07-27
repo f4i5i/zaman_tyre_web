@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
+import { GOOGLE_RATING, googleReviews } from './reviews'
 import { richText } from './richText'
 import { vehicles } from './vehicles'
 
@@ -265,6 +266,29 @@ const serviceUrdu: Record<string, { title: string; duration: string; bullets: st
   },
 }
 
+const seedReviews = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
+  const existing = await payload.count({ collection: 'reviews' })
+  if (existing.totalDocs > 0) {
+    payload.logger.info('Reviews seed skipped — already exist')
+    return
+  }
+  payload.logger.info('Seeding Google reviews…')
+  const { docs } = await payload.find({
+    collection: 'branches',
+    where: { slug: { equals: 'wah-cantt' } },
+    limit: 1,
+  })
+  const branchId = docs[0]?.id ?? null
+  for (const review of googleReviews) {
+    await payload.create({
+      collection: 'reviews',
+      data: { ...review, branch: branchId, source: 'Google' },
+    })
+  }
+  await payload.updateGlobal({ slug: 'settings', data: { googleRating: GOOGLE_RATING } })
+  payload.logger.info(`Seeded ${googleReviews.length} reviews, rating ${GOOGLE_RATING}`)
+}
+
 const seedPromo = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
   const settings = await payload.findGlobal({ slug: 'settings' })
   if (settings.promo?.textEn) return
@@ -362,6 +386,7 @@ export const seed = async () => {
     await seedVehicles(payload)
     await seedServiceTranslations(payload)
     await seedPromo(payload)
+    await seedReviews(payload)
     return
   }
 
