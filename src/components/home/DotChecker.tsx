@@ -45,13 +45,13 @@ export function DotChecker() {
       <p className="text-muted mt-1 text-sm">{t('dot.sub')}</p>
 
       <form
-        className="mt-5 flex gap-3"
+        className="mt-5 flex flex-wrap gap-3"
         onSubmit={(e) => {
           e.preventDefault()
           setResult(check(code))
         }}
       >
-        <div className="border-line bg-base focus-within:border-accent flex min-h-12 flex-1 items-center rounded-xl border px-4" dir="ltr">
+        <div className="border-line bg-base focus-within:border-accent flex min-h-12 min-w-52 flex-1 items-center rounded-xl border px-4" dir="ltr">
           <span className="text-muted font-mono text-sm">DOT&nbsp;···&nbsp;</span>
           <input
             value={code}

@@ -50,7 +50,7 @@ export function UpsizeCalculator() {
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div>
           <p className="mb-1.5 text-sm font-semibold">{t('up.current')}</p>
-          <div className="flex gap-2" dir="ltr">
+          <div className="flex flex-wrap gap-2" dir="ltr">
             <select value={width} onChange={(e) => setWidth(Number(e.target.value))} aria-label="Width" className={selectClass}>
               {WIDTHS.map((w) => (
                 <option key={w} value={w}>{w}</option>

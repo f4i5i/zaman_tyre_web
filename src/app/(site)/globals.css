@@ -17,10 +17,21 @@
 html {
   background: var(--color-base);
   color: #fff;
+  /* Larger base type: 17px on mobile, 18px from desktop up. Every Tailwind
+     size is rem-based, so the whole scale grows proportionally. */
+  font-size: 106.25%;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 112.5%;
+  }
 }
 
 body {
   font-family: var(--font-body);
+  /* Hard guarantee: no horizontal scroll, ever. */
+  overflow-x: clip;
 }
 
 /* Proper Urdu: Nastaliq script needs its own font and generous line height.
