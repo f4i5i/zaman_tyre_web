@@ -71,12 +71,12 @@ export function Header({ phone, telHref, waHref }: Props) {
             priority
             className="size-10 rounded-xl"
           />
-          <span className="font-display text-lg font-bold tracking-wide uppercase">
+          <span className="font-display text-lg font-bold tracking-wide whitespace-nowrap uppercase">
             Zaman <span className="text-accent">Tyre</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
+        <nav className="mx-4 hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Main">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -91,7 +91,10 @@ export function Header({ phone, telHref, waHref }: Props) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <OpenNow className="text-muted" />
+          {/* Needs a wide viewport — below xl it collides with the nav */}
+          <div className="hidden xl:block">
+            <OpenNow className="text-muted" />
+          </div>
           <LangToggle />
           <ButtonLink variant="outline" href={telHref}>
             <PhoneIcon /> <span dir="ltr">{phone}</span>

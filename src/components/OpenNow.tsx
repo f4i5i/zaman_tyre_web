@@ -36,7 +36,7 @@ export function OpenNow({ className = '' }: { className?: string }) {
   const open = state === 'open'
 
   return (
-    <span className={`flex items-center gap-2 text-xs font-semibold ${className}`}>
+    <span className={`flex items-center gap-2 text-xs font-semibold whitespace-nowrap ${className}`}>
       <span className="relative flex size-2">
         {open && (
           <span className="bg-whatsapp absolute inline-flex size-full animate-ping rounded-full opacity-60" />

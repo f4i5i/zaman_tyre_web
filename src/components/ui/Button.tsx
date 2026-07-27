@@ -21,7 +21,7 @@ type Props = {
 export function ButtonLink({ variant = 'accent', children, className = '', ...rest }: Props) {
   return (
     <a
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm transition-all duration-200 ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm whitespace-nowrap transition-all duration-200 ${variants[variant]} ${className}`}
       {...rest}
     >
       {children}
