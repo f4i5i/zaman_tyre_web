@@ -11,7 +11,7 @@ export const Services: CollectionConfig = {
     afterDelete: [revalidateSite],
   },
   fields: [
-    { name: 'title', type: 'text', required: true },
+    { name: 'title', type: 'text', required: true, localized: true },
     { name: 'slug', type: 'text', required: true, unique: true },
     {
       name: 'icon',
@@ -19,12 +19,13 @@ export const Services: CollectionConfig = {
       required: true,
       options: ['tyre', 'balance', 'alignment', 'nitrogen', 'oil', 'rim'],
     },
-    { name: 'duration', type: 'text', required: true, admin: { description: 'e.g. 30–60 min' } },
+    { name: 'duration', type: 'text', required: true, localized: true, admin: { description: 'e.g. 30–60 min' } },
     { name: 'priceRange', type: 'text', required: true, admin: { description: 'e.g. PKR 2,000 – 109,000 each' } },
     {
       name: 'bullets',
       type: 'array',
       maxRows: 4,
+      localized: true,
       fields: [{ name: 'text', type: 'text', required: true }],
     },
     { name: 'description', type: 'richText' },

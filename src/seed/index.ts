@@ -226,6 +226,70 @@ const heroImages = [
   { file: 'hero-engine.jpg', alt: 'Close-up of a well-maintained car engine bay' },
 ]
 
+// Urdu translations for the card-level service fields. Written every run
+// (idempotent) so enabling localization never leaves either locale empty.
+const serviceUrdu: Record<string, { title: string; duration: string; bullets: string[] }> = {
+  'tyre-change': {
+    title: 'ٹائر تبدیلی',
+    duration: '30–60 منٹ',
+    bullets: ['نئے اور معیاری استعمال شدہ ٹائر', 'آپ کے انتظار میں ماہرانہ فٹنگ', 'نئے ٹائروں پر برانڈ وارنٹی'],
+  },
+  'wheel-balancing': {
+    title: 'وہیل بیلنسنگ',
+    duration: '20–30 منٹ',
+    bullets: ['کمپیوٹرائزڈ اسٹیٹک + ڈائنامک بیلنسنگ', 'اسٹیئرنگ کی تھرتھراہٹ ختم', 'ٹائر کی عمر میں اضافہ'],
+  },
+  '3d-wheel-alignment': {
+    title: '3D وہیل الائنمنٹ',
+    duration: '45–75 منٹ',
+    bullets: ['3D / لیزر الائنمنٹ ٹیکنالوجی', 'ہر قسم کی گاڑیاں', 'سروس وارنٹی'],
+  },
+  'nitrogen-air': {
+    title: 'نائٹروجن ہوا',
+    duration: '15–25 منٹ',
+    bullets: ['زیادہ مستحکم ٹائر پریشر', 'بہتر فیول ایوریج', 'ٹائر کی لمبی عمر'],
+  },
+  'oil-change': {
+    title: 'آئل تبدیلی',
+    duration: '30–45 منٹ',
+    bullets: ['معیاری انجن آئل', 'فلٹر کی تبدیلی', 'مفت انجن معائنہ'],
+  },
+  'rims-wheels': {
+    title: 'رمز اور وہیلز',
+    duration: '60–120 منٹ',
+    bullets: ['پریمیم الائے اور اسٹیل رمز', 'ڈیزائنز کا وسیع انتخاب', 'فٹنگ + بیلنسنگ شامل'],
+  },
+}
+
+const seedServiceTranslations = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
+  payload.logger.info('Upserting service locales…')
+  const { docs } = await payload.find({ collection: 'services', limit: 20, locale: 'en' })
+  for (const doc of docs) {
+    const en = services.find((s) => s.slug === doc.slug)
+    const ur = serviceUrdu[doc.slug]
+    if (en) {
+      await payload.update({
+        collection: 'services',
+        id: doc.id,
+        locale: 'en',
+        data: { title: en.title, duration: en.duration, bullets: en.bullets },
+      })
+    }
+    if (ur) {
+      await payload.update({
+        collection: 'services',
+        id: doc.id,
+        locale: 'ur',
+        data: {
+          title: ur.title,
+          duration: ur.duration,
+          bullets: ur.bullets.map((text) => ({ text })),
+        },
+      })
+    }
+  }
+}
+
 const seedVehicles = async (payload: Awaited<ReturnType<typeof getPayload>>) => {
   const existing = await payload.count({ collection: 'vehicles' })
   if (existing.totalDocs > 0) {
@@ -276,6 +340,7 @@ export const seed = async () => {
     await seedProducts(payload)
     await seedHeroSlides(payload)
     await seedVehicles(payload)
+    await seedServiceTranslations(payload)
     return
   }
 
@@ -314,6 +379,7 @@ export const seed = async () => {
   await seedProducts(payload)
   await seedHeroSlides(payload)
   await seedVehicles(payload)
+  await seedServiceTranslations(payload)
 
   payload.logger.info('Seed complete')
 }

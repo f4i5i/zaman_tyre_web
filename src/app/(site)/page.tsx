@@ -15,7 +15,7 @@ import {
   getBranches,
   getBrands,
   getReviews,
-  getServices,
+  getServicesBilingual,
   getSettings,
   getVehicles,
 } from '@/lib/content'
@@ -37,7 +37,7 @@ const valueProps = [
 export default async function Home() {
   const [settings, services, branches, brands, reviews, vehicleDocs] = await Promise.all([
     getSettings(),
-    getServices(),
+    getServicesBilingual(),
     getBranches(),
     getBrands(),
     getReviews(),

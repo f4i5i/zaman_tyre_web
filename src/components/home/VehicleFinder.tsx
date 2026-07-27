@@ -20,6 +20,37 @@ export type VehicleItem = {
   note?: string | null
 }
 
+// Urdu for the recurring CMS field values. Unknown values (admin-added)
+// fall back to English.
+const valueUrdu: Record<string, string> = {
+  'Eco / City': 'ایکو / سٹی',
+  'Eco / Touring': 'ایکو / ٹورنگ',
+  'Touring / Comfort': 'ٹورنگ / آرام دہ',
+  Touring: 'ٹورنگ',
+  'Touring / Performance': 'ٹورنگ / پرفارمنس',
+  'Light Truck (reinforced)': 'لائٹ ٹرک (مضبوط ساخت)',
+  'All-Terrain (A/T)': 'آل ٹیرین (A/T)',
+  'Highway (H/T) or A/T': 'ہائی وے (H/T) یا A/T',
+  'Highway Touring (H/T)': 'ہائی وے ٹورنگ (H/T)',
+  'A/T or Mud-Terrain (M/T)': 'A/T یا مڈ ٹیرین (M/T)',
+  'City driving': 'شہر کی ڈرائیونگ',
+  'City & motorway': 'شہر اور موٹروے',
+  'City loads & rough lanes': 'شہری لوڈنگ اور کچی گلیاں',
+  'Loading & rough roads': 'لوڈنگ اور خراب سڑکیں',
+  'Mixed on/off-road': 'ملی جلی آن/آف روڈ ڈرائیونگ',
+  'Highway + off-road & loads': 'ہائی وے + آف روڈ اور لوڈنگ',
+  'Mostly city → H/T; northern trips → A/T': 'زیادہ تر شہر → H/T؛ شمالی علاقوں کے سفر → A/T',
+  'City comfort or mixed terrain': 'شہری آرام یا ملا جلا راستہ',
+  'Executive city use or expedition': 'ایگزیکٹو شہری استعمال یا لمبا سفر',
+  'City & family trips': 'شہر اور فیملی ٹرپس',
+  'Serious off-road': 'سخت آف روڈ',
+  'Family & cargo use': 'فیملی اور سامان، دونوں کے لیے',
+  'Light car — even budget tyres last long if balanced properly.':
+    'ہلکی گاڑی — بیلنسنگ ٹھیک ہو تو سستے ٹائر بھی خوب چلتے ہیں۔',
+  'Always use 6PR-rated tyres — passenger tyres fail under load.':
+    'ہمیشہ 6PR ریٹنگ والے ٹائر لگوائیں — پسنجر ٹائر وزن کے نیچے فیل ہو جاتے ہیں۔',
+}
+
 const typeKeys: Record<string, DictKey> = {
   hatchback: 'vf.hatchback',
   sedan: 'vf.sedan',
@@ -32,7 +63,8 @@ const typeKeys: Record<string, DictKey> = {
 }
 
 export function VehicleFinder({ vehicles }: { vehicles: VehicleItem[] }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
+  const loc = (value: string) => (lang === 'ur' ? (valueUrdu[value] ?? value) : value)
   const [query, setQuery] = useState('')
   const [type, setType] = useState('all')
 
@@ -120,17 +152,17 @@ export function VehicleFinder({ vehicles }: { vehicles: VehicleItem[] }) {
                 <dl className="text-muted mt-3 space-y-1 text-xs leading-relaxed">
                   <div>
                     <dt className="text-accent inline font-semibold">{t('vf.tyreType')} </dt>
-                    <dd className="inline">{v.tyreType}</dd>
+                    <dd className="inline">{loc(v.tyreType)}</dd>
                   </div>
                   <div>
                     <dt className="text-accent inline font-semibold">{t('vf.bestFor')} </dt>
-                    <dd className="inline">{v.terrain}</dd>
+                    <dd className="inline">{loc(v.terrain)}</dd>
                   </div>
                   <div>
                     <dt className="text-accent inline font-semibold">{t('vf.recommend')} </dt>
                     <dd className="inline">{v.brands}</dd>
                   </div>
-                  {v.note && <div className="pt-1">{v.note}</div>}
+                  {v.note && <div className="pt-1">{loc(v.note)}</div>}
                 </dl>
 
                 <a

@@ -25,6 +25,14 @@ export default buildConfig({
     user: Users.slug,
     meta: { titleSuffix: '— Zaman Tyre Admin' },
   },
+  localization: {
+    locales: [
+      { label: 'English', code: 'en' },
+      { label: 'اردو', code: 'ur', rtl: true },
+    ],
+    defaultLocale: 'en',
+    fallback: true,
+  },
   collections: [Services, Products, Brands, Branches, Reviews, Vehicles, Media, Users],
   globals: [Settings],
   editor: lexicalEditor(),
